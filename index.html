@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面倒な作業を1つ減らす相談窓口｜地域の小さな事業者向けAI・業務改善支援｜三重県紀北町</title>
+<meta name="description" content="三重県紀北町から、地域の小さな事業者向けに、AIや仕組み化を使って日々の面倒な作業を1つ減らすお手伝いをしています。紙、Excel、LINE、注文メモなど、今ある業務から小さく見直します。">
+
+<!-- Windows/Android用の代替丸ゴシック(Mac/iPhoneでは筑紫A丸ゴシックが優先されます)
+     外部読み込みをなくしたい場合は、下の3行を削除してください -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+  CONFIG: リンク・アドレスはここだけ書き換えればOK
+  ・EMAIL         : 問い合わせ用メールアドレス(必須)
+  ・LINE_URL      : AI支援用LINE窓口のURL。空("")のままだとLINE導線は自動非表示
+  ・PORTFOLIO_URL : ポートフォリオサイトのURL。空だと非表示
+  ・LEMON_URL     : 伊勢路レモン農園のURL。空だと非表示
+============================================================ -->
+<script>
+  const CONFIG = {
+    EMAIL: "kihokuconnect@gmail.com",  // 問い合わせ用メールアドレス(設定済み)
+    LINE_URL: "",       // 例: "https://lin.ee/xxxxxxx"(空なら非表示)
+    PORTFOLIO_URL: "",  // 例: "https://example.com"(空なら非表示)
+    LEMON_URL: "https://iseji-lemon-farm.github.io/lp/"  // 伊勢路レモン農園LP(設定済み)
+  };
+
+  const MAIL_SUBJECT = "業務改善の相談(AI導入支援ページより)";
+  const MAIL_BODY =
+`氏原さんへ
+AI導入支援のページを見て連絡しました。
+
+お名前:
+事業名:
+業種:
+相談したい作業:
+今使っている道具:
+希望する相談方法:`;
+</script>
+
+<style>
+  /* ============================================================
+     デザイントークン
+     白 / 薄い生成り / 淡い緑 / 薄いグレー 基調
+  ============================================================ */
+  :root {
+    --paper: #FDFCF7;        /* ベースの生成り白 */
+    --paper-deep: #F4F1E8;   /* セクション交互の薄い生成り */
+    --green: #4A7A50;        /* 淡い緑(メイン) */
+    --green-deep: #3B6341;   /* 濃いめの緑(ボタン・見出し) */
+    --green-mist: #E9F0E6;   /* ごく淡い緑(帯・タグ) */
+    --ink: #3D3B34;          /* 本文の墨色 */
+    --ink-soft: #6E6B60;     /* 補足テキスト */
+    --line: #E2DFD4;         /* 薄いグレーの罫線 */
+    --radius: 14px;
+
+    --serif: "TsukuARdGothic-Regular", "Tsukushi A Round Gothic", "筑紫A丸ゴシック", "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    --sans: "TsukuARdGothic-Regular", "Tsukushi A Round Gothic", "筑紫A丸ゴシック", "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.9;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  section { padding: 56px 0; }
+  .bg-deep { background: var(--paper-deep); }
+
+  /* ---------- 見出し ---------- */
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--green);
+    background: var(--green-mist);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin: 28px 0 8px;
+    line-height: 1.6;
+  }
+  p { margin-bottom: 1em; }
+  .soft { color: var(--ink-soft); font-size: 14px; }
+
+  /* ---------- ファーストビュー ---------- */
+  .hero {
+    background:
+      linear-gradient(180deg, var(--green-mist) 0%, var(--paper) 90%);
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-copy {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .hero-copy .accent { color: var(--green-deep); }
+  .hero-sub {
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 10px;
+  }
+  .hero-note {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 30px;
+  }
+  .hero-place {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--green);
+    margin-bottom: 18px;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta-btn {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    background: var(--green-deep);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 18px 24px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(59, 99, 65, 0.22);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(59,99,65,0.28); }
+  .cta-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .cta-line {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .cta-line:hover { color: var(--green-deep); }
+  .cta-block { text-align: center; }
+  .cta-block .cta-btn { margin: 0 auto; }
+
+  .mid-cta {
+    background: var(--green-mist);
+    padding: 40px 0;
+    text-align: center;
+  }
+  .mid-cta p {
+    font-family: var(--serif);
+    font-size: 17px;
+    margin-bottom: 18px;
+  }
+
+  /* ---------- チェックリスト(署名的要素:紙メモ風) ---------- */
+  .memo-card {
+    background: #fff;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+    box-shadow: 0 2px 10px rgba(61, 59, 52, 0.05);
+  }
+  .checklist { list-style: none; }
+  .checklist li {
+    position: relative;
+    padding: 10px 0 10px 36px;
+    border-bottom: 1px dotted var(--line);
+    font-size: 15px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 16px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--green);
+    border-radius: 4px;
+    background: var(--paper);
+  }
+  .memo-close {
+    margin-top: 18px;
+    font-family: var(--serif);
+    color: var(--green-deep);
+    font-size: 15px;
+  }
+
+  /* ---------- シンプルリスト ---------- */
+  .dot-list { list-style: none; }
+  .dot-list li {
+    position: relative;
+    padding: 6px 0 6px 22px;
+    font-size: 15px;
+  }
+  .dot-list li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 17px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  /* ---------- 支援できること カード ---------- */
+  .support-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+  .support-card h3 { margin: 0 0 8px; }
+  .support-card p { margin: 0; font-size: 15px; }
+
+  /* ---------- 進め方 ステップ ---------- */
+  .steps { list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 26px 52px;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--green-mist);
+    color: var(--green-deep);
+    font-weight: 700;
+    font-family: var(--serif);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 38px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--line);
+  }
+  .steps b { display: block; font-size: 15px; color: var(--ink); }
+  .steps span { font-size: 14px; color: var(--ink-soft); }
+  .step-icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: -3px;
+    margin-right: 7px;
+  }
+
+  /* ---------- 見出し横の小イラスト ---------- */
+  .h2-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .h2-row h2 { margin-bottom: 22px; }
+  .h2-doodle {
+    width: 66px;
+    height: auto;
+    flex-shrink: 0;
+    margin-top: -6px;
+  }
+
+  /* ---------- 事例化予定 ---------- */
+  .case-note {
+    background: var(--green-mist);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--green-deep);
+    margin-bottom: 22px;
+  }
+  .case-card {
+    background: #fff;
+    border-left: 4px solid var(--green);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 20px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(61,59,52,0.04);
+  }
+  .case-card h3 { margin: 0 0 8px; }
+  .case-card p { margin: 0 0 8px; font-size: 15px; }
+  .case-tag {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--green-deep);
+    background: var(--green-mist);
+    border-radius: 999px;
+    padding: 2px 12px;
+  }
+
+  /* ---------- 業種タグ ---------- */
+  .biz-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+  .biz-tags span {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  /* ---------- プロフィール ---------- */
+  .profile {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .profile-name {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .profile-links { margin-top: 10px; }
+  .profile-links a {
+    display: inline-block;
+    color: var(--green-deep);
+    font-size: 14px;
+    margin-right: 18px;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- 写真プレースホルダー ---------- */
+  .ph {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--paper-deep),
+      var(--paper-deep) 12px,
+      #EDEAE0 12px,
+      #EDEAE0 24px
+    );
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ph img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ph .ph-label {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    padding: 8px;
+    text-align: center;
+  }
+  .ph-portrait { width: 130px; height: 130px; border-radius: 50%; flex-shrink: 0; }
+  .ph-wide { width: 100%; aspect-ratio: 16 / 9; }
+  .ph-half { width: 100%; aspect-ratio: 4 / 3; }
+  .ph-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0 6px; }
+
+  /* ---------- FAQ ---------- */
+  .faq details {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 44px 16px 18px;
+    font-weight: 700;
+    font-size: 15px;
+    position: relative;
+    color: var(--ink);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "Q."; color: var(--green); margin-right: 8px; font-family: var(--serif); }
+  .faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--green);
+    font-size: 20px;
+    font-weight: 400;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq .faq-a {
+    padding: 0 18px 18px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .faq .faq-a::before { content: "A."; color: var(--green-deep); margin-right: 8px; font-family: var(--serif); font-weight: 600; }
+
+  /* ---------- 最後のCTA ---------- */
+  .last-cta {
+    background: linear-gradient(180deg, var(--paper) 0%, var(--green-mist) 100%);
+    text-align: center;
+    padding: 72px 0;
+  }
+  .last-cta h2 { margin-bottom: 16px; }
+  .last-cta p { font-size: 15px; }
+  .last-cta .cta-btn { margin: 26px auto 0; }
+
+  /* ---------- フッター ---------- */
+  footer {
+    background: var(--paper-deep);
+    border-top: 1px solid var(--line);
+    padding: 30px 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  footer a { color: var(--green-deep); text-underline-offset: 3px; }
+
+  .hidden { display: none !important; }
+
+  /* ---------- イラスト ---------- */
+  .hero-illust {
+    max-width: 340px;
+    margin: 28px auto 30px;
+  }
+  .hero-illust svg { width: 100%; height: auto; display: block; }
+
+  .memo-card { position: relative; }
+  .memo-doodle {
+    position: absolute;
+    top: -18px;
+    right: 14px;
+    width: 52px;
+    height: 52px;
+    transform: rotate(12deg);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .card-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    background: var(--green-mist);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-icon svg { width: 24px; height: 24px; display: block; }
+  .support-card .card-head h3 { margin: 0; }
+
+  .case-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .case-icon {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background: var(--green-mist);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .case-icon svg { width: 32px; height: 32px; display: block; }
+  .case-card .case-head h3 { margin: 0; }
+
+  .cta-illust { width: 84px; margin: 0 auto 10px; }
+  .cta-illust svg { width: 100%; height: auto; display: block; }
+
+  /* ---------- きほくコネクト ロゴ ---------- */
+  /* テキストロゴ(logo.png を用意したら画像ロゴに戻せます) */
+  .hero-logo-text {
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: var(--green-deep);
+    margin-bottom: 22px;
+  }
+  .footer-logo-text {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: var(--green-deep);
+    margin-bottom: 10px;
+  }
+  /* 画像ロゴに戻すとき用 */
+  .hero-logo {
+    width: 96px;
+    height: auto;
+    display: block;
+    margin-bottom: 18px;
+  }
+  .footer-logo {
+    width: 86px;
+    height: auto;
+    display: block;
+    margin: 0 auto 12px;
+  }
+
+  /* ---------- ファーストビュー下のミニプロフィール ---------- */
+  .hero-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 28px auto 0;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+    max-width: 440px;
+  }
+  .ph-mini {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .hero-profile p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+  .hero-profile b {
+    display: block;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  /* ---------- 支援カードの冒頭一文 ---------- */
+  .card-lead {
+    display: block;
+    font-weight: 700;
+    color: var(--green-deep);
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  /* ---------- これまでに作ったもの ---------- */
+  .works-list { display: grid; gap: 14px; }
+  .work-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 44px 16px 16px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .work-thumb {
+    width: 118px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+    background: var(--paper-deep);
+  }
+  .work-body { min-width: 0; }
+  .work-card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .work-card:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .work-card b {
+    display: block;
+    color: var(--green-deep);
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .work-card span {
+    display: block;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .work-card::after {
+    content: "→";
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* ---------- ミニ診断 ---------- */
+  .quiz-q {
+    font-weight: 700;
+    font-size: 15px;
+    margin: 24px 0 10px;
+    color: var(--ink);
+  }
+  .quiz-q:first-of-type { margin-top: 6px; }
+  .quiz-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .quiz-chip {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .quiz-chip:hover { border-color: var(--green); }
+  .quiz-chip:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .quiz-chip.sel {
+    background: var(--green-mist);
+    border-color: var(--green);
+    color: var(--green-deep);
+    font-weight: 700;
+  }
+  .quiz-go {
+    margin-top: 26px;
+    text-align: center;
+  }
+  .quiz-note-small {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    text-align: center;
+  }
+  .quiz-result {
+    margin-top: 24px;
+    background: var(--green-mist);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+  }
+  .quiz-result h3 { margin: 0 0 6px; }
+  .quiz-result .qr-label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--green);
+    display: block;
+    margin: 16px 0 4px;
+  }
+  .quiz-result .qr-label:first-child { margin-top: 0; }
+  .quiz-result p { margin: 0 0 4px; font-size: 15px; }
+  .quiz-result .cta-btn { margin: 20px auto 0; }
+
+  /* ---------- 最後のCTAの補足 ---------- */
+  .cta-note {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 18px;
+  }
+
+  /* ---------- PC調整 ---------- */
+  @media (min-width: 640px) {
+    body { font-size: 17px; }
+    .hero { padding: 100px 0 72px; }
+    .hero-copy { font-size: 36px; }
+    h2 { font-size: 27px; }
+    section { padding: 72px 0; }
+    .profile { flex-direction: row; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. ファーストビュー ==================== -->
+<header class="hero">
+  <div class="wrap">
+    <img class="hero-logo" src="logo.png" alt="きほくコネクト KIHOKU CONNECT">
+    <!-- ▼画像を使わない場合は、上の1行を削除して下のテキストロゴのコメントを外す
+    <p class="hero-logo-text">きほくコネクト</p>
+    -->
+    <p class="hero-place">三重県紀北町｜地域の小さな事業者向け AI・業務改善の相談窓口</p>
+    <h1 class="hero-copy">
+      その注文メモ、在庫表、<br>
+      いつもの返信文。<br>
+      <span class="accent">少しだけ、楽にできる<br>かもしれません。</span>
+    </h1>
+    <p class="hero-sub">
+      三重県紀北町から、地域の小さな事業者向けに、<br>
+      AIや仕組み化を使って、日々の面倒な作業を減らすお手伝いをしています。
+    </p>
+    <p class="hero-note">大きな仕組みは入れません。今ある紙とExcelから見直します。</p>
+
+    <!-- ファーストビューのイラスト:机の上の注文メモ・鉛筆・お茶・レモン -->
+    <div class="hero-illust" aria-hidden="true">
+      <svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- 机の線 -->
+        <path d="M16 188 H324" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9"/>
+        <!-- レモン(緑):机に置く -->
+        <g stroke="var(--green-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="40" cy="173" rx="19" ry="13" fill="var(--green-mist)"/>
+          <path d="M20 170 l-4 -2"/>
+          <path d="M60 170 l4 -2"/>
+          <path d="M46 159 q7 -11 17 -7 q-3 10 -15 9 z" fill="#fff"/>
+        </g>
+        <!-- 注文メモ:机に立てる -->
+        <g stroke="var(--green-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="78" y="58" width="100" height="124" rx="7" fill="#fff"/>
+          <!-- リング -->
+          <path d="M94 58 v-9 M118 58 v-9 M142 58 v-9 M166 58 v-9" stroke="var(--green)"/>
+          <!-- 1行目:チェック済み -->
+          <rect x="92" y="76" width="13" height="13" rx="3" fill="var(--green-mist)"/>
+          <path d="M95 82 l3 3 5.5 -6.5" stroke="var(--green)"/>
+          <path d="M116 82 H166"/>
+          <!-- 2行目:チェック済み -->
+          <rect x="92" y="102" width="13" height="13" rx="3" fill="var(--green-mist)"/>
+          <path d="M95 108 l3 3 5.5 -6.5" stroke="var(--green)"/>
+          <path d="M116 108 H158"/>
+          <!-- 3行目:未チェック -->
+          <rect x="92" y="128" width="13" height="13" rx="3" fill="#fff"/>
+          <path d="M116 134 H162"/>
+          <!-- 4行目 -->
+          <path d="M92 158 H148" stroke="var(--line)" stroke-width="3"/>
+        </g>
+        <!-- 鉛筆:メモの手前に置いてある -->
+        <g transform="rotate(-5 210 176)" stroke="var(--green-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="160" y="169" width="74" height="13" rx="4" fill="#fff"/>
+          <path d="M234 169 l16 6.5 -16 6.5 z" fill="var(--green-mist)"/>
+          <path d="M169 169 v13"/>
+        </g>
+        <!-- お茶:右に独立して置く -->
+        <g stroke="var(--green-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M268 150 h44 c0 18 -10 27 -22 27 s-22 -9 -22 -27 z" fill="#fff"/>
+          <path d="M312 155 a9 9 0 0 1 0 17"/>
+          <path d="M262 184 h56" stroke="var(--line)" stroke-width="3"/>
+          <path d="M282 138 c-3 -5 3 -8 0 -13" stroke="var(--green)"/>
+          <path d="M298 138 c-3 -5 3 -8 0 -13" stroke="var(--green)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cta-block">
+      <a class="cta-btn js-mail" href="#">面倒な作業を1つ、相談してみる</a>
+      <a class="cta-line js-line hidden" href="#" target="_blank" rel="noopener">LINEでの相談はこちら</a>
+    </div>
+
+    <!-- 相談を受ける人(ミニプロフィール) -->
+    <div class="hero-profile">
+      <div class="ph ph-mini">
+        <img src="profile.jpg" alt="氏原翔平の写真">
+      </div>
+      <p>
+        <b>相談を受ける人:氏原翔平(きほくコネクト 代表)</b>
+        三重県紀北町で伊勢路レモン農園を運営しています。
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== 2. こんな作業、ありませんか? ==================== -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">まずは、ここから</span>
+    <h2>こんな作業、ありませんか?</h2>
+    <p>大きな困りごとじゃなくていいんです。<br>「まあ、こういうもんだから」と続けている作業の中に、減らせるものが眠っています。</p>
+
+    <div class="memo-card">
+      <!-- カード右上の鉛筆イラスト -->
+      <svg class="memo-doodle" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+        <g stroke="var(--green-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="20" width="30" height="11" rx="3" fill="#fff" transform="rotate(-18 21 25)"/>
+          <path d="M34 15.5 l11 2.5 -9 7 z" fill="var(--green-mist)" transform="rotate(-2 39 20)"/>
+        </g>
+      </svg>
+      <ul class="checklist">
+        <li>同じ内容を、何度もあちこちに入力している</li>
+        <li>電話・FAX・LINE・メール・ネット注文が、バラバラに入ってくる</li>
+        <li>注文メモや在庫が、紙とExcelと頭の中に分かれている</li>
+        <li>よくある問い合わせに、毎回同じような返信を打っている</li>
+        <li>商品説明やSNSの投稿文を書くのに、時間がかかる</li>
+        <li>レシピや使い方を発信したいけど、続かない</li>
+        <li>発送リストや請求書づくりが、地味に面倒</li>
+        <li>繁忙期になると、決まってミスが増える</li>
+        <li>社長(または家族)にしか判断できない仕事が多い</li>
+        <li>誰かに任せたいけど、任せられる「型」がない</li>
+      </ul>
+      <p class="memo-close">ひとつでも当てはまったら、それが最初の相談材料になります。</p>
+    </div>
+
+    <p style="margin-top: 22px;">当てはまるものがあったら、次は「どこから見直すか」を軽く探してみましょう。</p>
+
+    <!-- 現物写真(任意):memo.jpg / excel.jpg をルート直下に置くと自動で表示されます。
+         画像がない間はこのブロックごと非表示になるので、未完成に見えることはありません -->
+    <div class="ph-row js-optional-photos hidden">
+      <div class="ph ph-half">
+        <img src="memo.jpg" alt="手書きの注文メモ">
+      </div>
+      <div class="ph ph-half">
+        <img src="excel.jpg" alt="日々使っているExcelの管理表">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2.5. ミニ診断 ==================== -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">かんたん診断</span>
+    <h2>まず見直す作業を、30秒で探してみる</h2>
+    <p>いくつか選ぶだけで、最初に相談しやすい作業の候補が出ます。<br>
+    正確な診断ではありません。「相談の入口」を見つけるための簡単な目安です。</p>
+
+    <div class="memo-card" id="quiz">
+      <p class="quiz-q">1. いま一番面倒に感じている作業はどれですか?</p>
+      <div class="quiz-group" data-q="q1">
+        <button type="button" class="quiz-chip">注文・予約の整理</button>
+        <button type="button" class="quiz-chip">問い合わせ返信</button>
+        <button type="button" class="quiz-chip">在庫・発送管理</button>
+        <button type="button" class="quiz-chip">SNSや商品説明を書くこと</button>
+        <button type="button" class="quiz-chip">レシピや使い方の発信</button>
+        <button type="button" class="quiz-chip">口コミ返信や宿泊前メッセージ</button>
+        <button type="button" class="quiz-chip">レポートや振り返り</button>
+        <button type="button" class="quiz-chip">スタッフに任せるためのマニュアル作り</button>
+        <button type="button" class="quiz-chip">その他</button>
+      </div>
+
+      <p class="quiz-q">2. その作業は、どれくらいの頻度でありますか?</p>
+      <div class="quiz-group" data-q="q2">
+        <button type="button" class="quiz-chip">毎日</button>
+        <button type="button" class="quiz-chip">週に数回</button>
+        <button type="button" class="quiz-chip">月に数回</button>
+        <button type="button" class="quiz-chip">繁忙期だけ</button>
+      </div>
+
+      <p class="quiz-q">3. 何に困っていますか?</p>
+      <div class="quiz-group" data-q="q3">
+        <button type="button" class="quiz-chip">時間がかかる</button>
+        <button type="button" class="quiz-chip">ミスが起きる</button>
+        <button type="button" class="quiz-chip">人に任せられない</button>
+        <button type="button" class="quiz-chip">同じことを何度も書いている</button>
+        <button type="button" class="quiz-chip">どこに情報があるか分からない</button>
+      </div>
+
+      <p class="quiz-q">4. 今使っている道具は何ですか?</p>
+      <div class="quiz-group" data-q="q4">
+        <button type="button" class="quiz-chip">紙</button>
+        <button type="button" class="quiz-chip">Excel・スプレッドシート</button>
+        <button type="button" class="quiz-chip">LINE</button>
+        <button type="button" class="quiz-chip">メール</button>
+        <button type="button" class="quiz-chip">Googleフォーム</button>
+        <button type="button" class="quiz-chip">専用システム</button>
+      </div>
+
+      <p class="quiz-q">5. 月に5時間空いたら、何をしたいですか?</p>
+      <div class="quiz-group" data-q="q5">
+        <button type="button" class="quiz-chip">発信を増やしたい</button>
+        <button type="button" class="quiz-chip">接客や営業に時間を使いたい</button>
+        <button type="button" class="quiz-chip">商品づくりに集中したい</button>
+        <button type="button" class="quiz-chip">家族や休みに時間を使いたい</button>
+        <button type="button" class="quiz-chip">まだ分からない</button>
+      </div>
+
+      <div class="quiz-go">
+        <button type="button" class="cta-btn" id="quiz-btn" style="border:none; cursor:pointer; font-family:inherit;">候補を見てみる</button>
+        <p class="quiz-note-small">この診断はページの中だけで動きます。入力内容が送信されることはありません。</p>
+      </div>
+
+      <div class="quiz-result" id="quiz-result" hidden>
+        <span class="qr-label">まず見直す候補</span>
+        <h3 id="qr-title"></h3>
+        <span class="qr-label">なぜそれが候補になるか</span>
+        <p id="qr-why"></p>
+        <span class="qr-label">最初に作るとよさそうなもの</span>
+        <p id="qr-make"></p>
+        <span class="qr-label">相談前に見せてもらえるとよいもの</span>
+        <p id="qr-show"></p>
+        <a class="cta-btn" id="qr-mail" href="#">この内容で相談メールを作る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3. AIの話から始めません ==================== -->
+<section class="bg-deep">
+  <div class="wrap">
+    <span class="eyebrow">支援の姿勢</span>
+    <h2>AIの話から、始めません</h2>
+    <p>初回の相談で、AIの説明はしません。</p>
+    <p>最初に見せてもらうのは、いま使っている注文メモ、在庫表、Excel、LINEの返信文。つまり「いまの仕事そのもの」です。</p>
+    <p>その中から、時間がかかっている作業、同じことを繰り返している作業を一緒に探します。</p>
+    <p>減らし方は、AIとは限りません。Googleフォームで済むならフォームで、スプレッドシートで足りるならスプレッドシートで。AIが役に立つ場面だけ、AIを使います。</p>
+    <p>そして、人が判断すべき仕事は、AIに任せません。AIに任せるのは、下書き・整理・転記減らし・見える化といった「判断の手前」の作業だけです。</p>
+  </div>
+</section>
+
+<!-- ==================== 4. 支援できること ==================== -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">できること</span>
+    <h2>支援できること</h2>
+    <p>いきなり大きなことはしません。「すぐできること」から順に並べています。</p>
+
+    <div class="support-card">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 3h7l4 4v14H7z"/>
+            <path d="M14 3v4h4"/>
+            <path d="M10 12h6M10 16h4"/>
+          </svg>
+        </span>
+        <h3>① すぐできる改善(その日から使えるもの)</h3>
+      </div>
+      <p><span class="card-lead">毎回書く文章に、型をつくります。</span>よくある質問への返信文、商品説明文、SNS投稿の型、レシピ記事、口コミへの返信の型、宿泊前の案内メッセージの型など。「毎回ゼロから書いている文章」の時間を減らします。</p>
+    </div>
+
+    <div class="support-card">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="5" width="16" height="14" rx="2"/>
+            <path d="M4 10h16M10 5v14"/>
+          </svg>
+        </span>
+        <h3>② 少し自動化する改善(仕組みで減らすもの)</h3>
+      </div>
+      <p><span class="card-lead">転記と聞き直しを減らします。</span>Googleフォームでの注文・予約の受付、スプレッドシートの注文管理表・在庫表・発送リスト、アンケートの自動集計、予約前のヒアリングフォームなど。</p>
+    </div>
+
+    <div class="support-card">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="6" width="16" height="12" rx="2"/>
+            <path d="M4 8.5l8 5.5 8-5.5"/>
+          </svg>
+        </span>
+        <h3>③ 売上につながる改善(お客さんとの接点を整えるもの)</h3>
+      </div>
+      <p><span class="card-lead">発信が続く流れを整えます。</span>LINE配信、ニュースレター、レシピ配信、ギフト用の案内、リピート購入への導線、問い合わせから購入までの流れの整理など。</p>
+    </div>
+
+    <div class="support-card">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H10l-4 3.5V15H6a2 2 0 0 1-2-2z"/>
+            <path d="M19 9h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2v2.5L17.5 17"/>
+          </svg>
+        </span>
+        <h3>④ ツールをつくる前の整理</h3>
+      </div>
+      <p><span class="card-lead">作る前に、本当に必要かを整理します。</span>どうしても仕組みが必要な場合は、簡単なツールをつくることもできます。ただしその前に、「誰が使うか」「何を入力するか」「何が出てくれば助かるか」「そもそもスプレッドシートで足りないか」を一緒に整理します。つくらずに済むなら、つくりません。</p>
+    </div>
+
+    <div class="support-card">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6c-1.2-1.3-3-2-5-2H4v14h4c1.6 0 3 .6 4 1.6 1-1 2.4-1.6 4-1.6h4V4h-3c-2 0-3.8.7-5 2z"/>
+            <path d="M12 6v13.6"/>
+          </svg>
+        </span>
+        <h3>⑤ 改善したことは、記録に残します</h3>
+      </div>
+      <p><span class="card-lead">改善したことを、正直に記録します。</span>実施した改善は、前後の作業時間・困りごと・つくったもの・現場の声を記録します。盛った実績はつくりません。実際に測ったことだけを、次の改善の材料にします。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 中間CTA(1) ==================== -->
+<div class="mid-cta">
+  <div class="wrap">
+    <p>「この作業、うちにもあるな」と思ったら、<br>その1つだけ聞かせてください。</p>
+    <div class="cta-block">
+      <a class="cta-btn js-mail" href="#">面倒な作業を1つ、相談してみる</a>
+      <br>
+      <a class="cta-line js-line hidden" href="#" target="_blank" rel="noopener">LINEでの相談はこちら</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 5. 初回相談で聞くこと ==================== -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">相談の前に</span>
+    <div class="h2-row">
+      <h2>初回相談では、こんなことを聞きます</h2>
+      <!-- 紙メモと虫眼鏡の小イラスト -->
+      <svg class="h2-doodle" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+        <g stroke="var(--green-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="6" width="36" height="46" rx="5" fill="#fff"/>
+          <path d="M16 18 h20 M16 27 h20 M16 36 h14" stroke="var(--line)" stroke-width="2.8"/>
+          <circle cx="42" cy="40" r="12" fill="var(--green-mist)" stroke="var(--green)"/>
+          <path d="M51 49 l8 8" stroke="var(--green)" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+    <p>事前準備は不要です。聞くことは決まっているので、普段どおり話してもらえれば大丈夫です。</p>
+
+    <h3>聞くこと</h3>
+    <ul class="dot-list">
+      <li>いまの業務の流れ(注文が入ってから届くまで、など)</li>
+      <li>時間がかかっている作業</li>
+      <li>ミスが起きやすい作業</li>
+      <li>同じことを繰り返している作業</li>
+      <li>お客さんからよく聞かれること</li>
+      <li>いま使っている道具(紙・Excel・LINE・アプリなど)</li>
+      <li>スタッフさんが苦手な作業</li>
+      <li>社長にしかできない判断</li>
+      <li>もし月に5時間空いたら、やりたいこと</li>
+      <li>最初に小さく試すなら、何がよさそうか</li>
+    </ul>
+
+    <h3>見せてもらえると話が早いもの</h3>
+    <p class="soft">あれば、で大丈夫です。きれいに整理されていなくて構いません。</p>
+    <ul class="dot-list">
+      <li>注文メモ</li>
+      <li>在庫表</li>
+      <li>発送リスト</li>
+      <li>請求書・納品書</li>
+      <li>よく使っているExcel</li>
+      <li>商品ページ</li>
+      <li>SNSの投稿</li>
+      <li>LINEやメールの返信文</li>
+      <li>よくある質問のメモ</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 6. 進め方 ==================== -->
+<section class="bg-deep">
+  <div class="wrap">
+    <span class="eyebrow">流れ</span>
+    <h2>進め方 — 小さく試して、<br>使えたものだけ残す</h2>
+    <ol class="steps">
+      <li><b><svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H10l-4.5 3.5V16H4z" fill="#fff"/><path d="M8.5 10.5h7M8.5 13h5" stroke="var(--line)" stroke-width="2.2"/></svg>ヒアリング(1時間)</b><span>業務の流れと、面倒な作業を聞きます</span></li>
+      <li><b><svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="6" r="1.4" fill="var(--green-mist)" stroke="var(--green)"/><circle cx="5.5" cy="12" r="1.4" fill="var(--green-mist)" stroke="var(--green)"/><circle cx="5.5" cy="18" r="1.4" fill="var(--green-mist)" stroke="var(--green)"/><path d="M10 6h9M10 12h9M10 18h9"/></svg>改善候補を3つ出す</b><span>できそうなことを小さい順に並べます</span></li>
+      <li><b><svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#fff"/><circle cx="12" cy="12" r="3.5" fill="var(--green-mist)" stroke="var(--green)"/></svg>最初の1つを決める</b><span>一番効きそうで、一番小さいものから</span></li>
+      <li><b><svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="14" width="14" height="6" rx="2" fill="#fff" transform="rotate(-30 11 17)"/><path d="M17.5 5.5 l3.5 2 -3 4.5 z" fill="var(--green-mist)"/></svg>たたき台をつくる</b><span>返信文の型、管理表、フォームなど</span></li>
+      <li><b><svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M17 3.5 v3.6 h3.6" stroke="var(--green)"/></svg>現場で試す</b><span>実際の仕事で使ってみます。合わなければ直します</span></li>
+      <li><b><svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" fill="#fff"/><path d="M9 4v-1.5M15 4v-1.5" stroke="var(--green)"/><path d="M9 11 l2 2 4-4.5" stroke="var(--green)"/><path d="M9 16.5 h6" stroke="var(--line)" stroke-width="2.2"/></svg>Before/Afterを記録</b><span>何がどう変わったか、正直に残します</span></li>
+    </ol>
+    <p style="font-family: var(--serif); color: var(--green-deep);">使えなかったものは、残しません。現場で使えたものだけが残ります。</p>
+  </div>
+</section>
+
+<!-- ==================== 7. 事例化予定 ==================== -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">これからの初期事例</span>
+    <h2>食品製造と宿泊施設の現場から、小さく試します</h2>
+
+    <div class="case-note">
+      ※ここに載せているのはこれから実施する初期事例の予定で、まだ結果は出ていません。実施後に、実測したBefore/Afterをこのページに掲載します。
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <span class="case-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="var(--green-deep)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 17h24l-2.5 23h-19L12 17z" fill="#fff"/>
+            <rect x="10" y="11" width="28" height="6" rx="3" fill="var(--green-mist)"/>
+            <path d="M13.2 27h21.6"/>
+            <path d="M14.2 34h19.6"/>
+          </svg>
+        </span>
+        <h3>味噌屋・こうじ屋さんなどの食品製造業</h3>
+      </div>
+      <p>よくある問い合わせへの返信(使い方、保存方法、贈答用の相談など)、商品説明文、レシピ配信、注文管理表、在庫表などから、最初の1つを一緒に見つけます。</p>
+      <span class="case-tag">初期事例として整えていく予定です</span>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <span class="case-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="var(--green-deep)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 22v17h26V22" fill="#fff"/>
+            <path d="M7 23L24 9l17 14"/>
+            <rect x="20.5" y="29" width="7" height="10" rx="1" fill="var(--green-mist)"/>
+            <rect x="13.5" y="26" width="4.5" height="4.5" rx="1"/>
+            <rect x="30" y="26" width="4.5" height="4.5" rx="1"/>
+          </svg>
+        </span>
+        <h3>三重県内の宿泊施設</h3>
+      </div>
+      <p>口コミへの返信、宿泊前の案内メッセージ、よくある質問への対応、月ごとの振り返り、予約サイトの改善メモ、清掃・リネン管理表、予約前のヒアリングなどから、最初の1つを一緒に見つけます。</p>
+      <span class="case-tag">初期事例として整えていく予定です</span>
+    </div>
+
+    <p class="soft">どちらも、実施後にかかった時間・つくったもの・現場の声をそのまま記録して、事例として公開します。</p>
+  </div>
+</section>
+
+<!-- ==================== 8. 相談できる業種 ==================== -->
+<section class="bg-deep">
+  <div class="wrap">
+    <span class="eyebrow">対象</span>
+    <h2>相談できる業種</h2>
+    <p>三重県・東紀州・紀北町周辺の、小さな事業者の方を想定しています。</p>
+    <div class="biz-tags">
+      <span>農家</span>
+      <span>食品製造</span>
+      <span>宿泊施設</span>
+      <span>飲食店・カフェ</span>
+      <span>観光・体験事業者</span>
+      <span>教室運営</span>
+      <span>小売店</span>
+      <span>個人事業主・家族経営</span>
+    </div>
+    <p>上に載っていない業種でも、「面倒な作業」があれば相談できます。</p>
+  </div>
+</section>
+
+<!-- ==================== 中間CTA(2) ==================== -->
+<div class="mid-cta">
+  <div class="wrap">
+    <p>業種が違っても、「面倒」の形は似ています。<br>まずは、その1つから。</p>
+    <div class="cta-block">
+      <a class="cta-btn js-mail" href="#">面倒な作業を1つ、相談してみる</a>
+      <br>
+      <a class="cta-line js-line hidden" href="#" target="_blank" rel="noopener">LINEでの相談はこちら</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 9. プロフィール ==================== -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">相談を受ける人</span>
+    <h2>相談を受ける人</h2>
+    <div class="profile">
+      <div class="ph ph-portrait">
+        <img src="profile.jpg" alt="氏原翔平の写真">
+      </div>
+      <div>
+        <p class="profile-name">氏原翔平(うじはら しょうへい)</p>
+        <p class="soft" style="margin-top:-6px;">きほくコネクト 代表</p>
+        <p>三重県紀北町で、伊勢路レモン農園を運営しています。</p>
+        <p>自分自身が農家として、注文メモ、在庫表、発送リスト、SNS発信、問い合わせ対応をすべて自分でやってきました。「面倒な作業を減らしたい」は、支援する側の言葉である前に、自分の実感です。</p>
+        <p>屋号「きほくコネクト」として、地域の宿泊施設の立ち上げ・集客支援、SNS運用、観光・地域のコーディネートなども行っています。このページのAI・業務改善支援も、その活動のひとつです。</p>
+        <div class="profile-links">
+          <a class="js-portfolio hidden" href="#" target="_blank" rel="noopener">ポートフォリオサイト</a>
+          <a class="js-lemon hidden" href="#" target="_blank" rel="noopener">伊勢路レモン農園</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 紀北町の風景写真 -->
+    <div class="ph ph-wide" style="margin-top: 26px;">
+      <img src="farm.jpg" alt="紀北町の山の上から町と海を見下ろす風景。岩の上でパソコンを開く氏原翔平">
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 9.5. これまでに作ったもの ==================== -->
+<section class="bg-deep">
+  <div class="wrap">
+    <span class="eyebrow">これまでに作ったもの</span>
+    <h2>実際に作って、公開しているものです</h2>
+    <p>成果の数字ではなく、いま動いているものをそのまま載せています。リンク先で見られます。</p>
+
+    <div class="works-list">
+      <!-- サムネイル(work1〜4.jpg)は任意表示:ルート直下に置くと自動で表示され、無ければ非表示 -->
+      <a class="work-card" href="https://iseji-lemon-farm.github.io/lp/" target="_blank" rel="noopener">
+        <img class="work-thumb js-optional-img" src="work1.jpg" alt="">
+        <div class="work-body">
+          <b>伊勢路レモン農園 公式ページ</b>
+          <span>自分の農園の紹介・販売ページ。商品案内から購入までの流れをまとめています。</span>
+        </div>
+      </a>
+      <a class="work-card" href="https://machi-library-kihoku.github.io/lp/" target="_blank" rel="noopener">
+        <img class="work-thumb js-optional-img" src="work2.jpg" alt="">
+        <div class="work-body">
+          <b>まちライブラリー@きほく 紹介ページ</b>
+          <span>紀北町の小さな私設図書室のページ。蔵書の一覧をスプレッドシートから自動で表示する仕組み入りです。</span>
+        </div>
+      </a>
+      <a class="work-card" href="https://kihokunight-max.github.io/kihoku-night/" target="_blank" rel="noopener">
+        <img class="work-thumb js-optional-img" src="work3.jpg" alt="">
+        <div class="work-body">
+          <b>きほくナイト イベントページ</b>
+          <span>地域の「ゆるい持ち寄り会議」の告知・申込ページ。Googleフォームでの受付につなげています。</span>
+        </div>
+      </a>
+      <a class="work-card" href="https://hassou-saitekika.netlify.app/" target="_blank" rel="noopener">
+        <img class="work-thumb js-optional-img" src="work4.jpg" alt="">
+        <div class="work-body">
+          <b>発送最適化くん</b>
+          <span>商品を選ぶだけで、箱サイズと配送会社を比較できる発送シミュレーター。自分の農園の発送業務から生まれた道具です。</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 10. よくある質問 ==================== -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">よくある質問</span>
+    <h2>よくある質問</h2>
+    <div class="faq">
+      <details>
+        <summary>AIに詳しくなくても相談できますか?</summary>
+        <p class="faq-a">はい。AIの説明からではなく、いまの業務の流れや面倒な作業を聞くところから始めます。専門用語は使いません。</p>
+      </details>
+      <details>
+        <summary>いきなりアプリやシステムを作るのですか?</summary>
+        <p class="faq-a">いいえ。まずは紙・Excel・Googleフォーム・スプレッドシートで足りるかを見ます。必要な場合だけ、ツール化を検討します。</p>
+      </details>
+      <details>
+        <summary>どんな業種でも相談できますか?</summary>
+        <p class="faq-a">農家、食品製造、宿泊施設、飲食店、教室、観光事業者、小売店など、小さな事業者の業務改善を想定しています。載っていない業種でも、まず聞かせてください。</p>
+      </details>
+      <details>
+        <summary>料金はどのくらいかかりますか?</summary>
+        <p class="faq-a">内容に合わせてお見積もりします。最初から大きな契約にはせず、小さく1つ試せる形から提案します。まずは相談の中で、どこから始めるとよさそうかを一緒に見ます。</p>
+      </details>
+      <details>
+        <summary>顧客情報や売上情報はどう扱いますか?</summary>
+        <p class="faq-a">原則として、必要最小限の情報だけを扱います。顧客名簿や売上情報などを見る必要がある場合は、事前に扱い方を確認してから進めます。</p>
+      </details>
+      <details>
+        <summary>成果は保証されますか?</summary>
+        <p class="faq-a">削減時間や売上の増加は保証しません。そのかわり、実施の前後で実際に測り、できたこと・できなかったことを正直に記録します。</p>
+      </details>
+      <details>
+        <summary>最初は何から始めますか?</summary>
+        <p class="faq-a">1時間ほど業務の流れを聞かせてもらい、最初に1つだけ楽にできそうな作業を一緒に探します。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 11. 最後のCTA ==================== -->
+<section class="last-cta">
+  <div class="wrap">
+    <!-- お茶のイラスト -->
+    <div class="cta-illust" aria-hidden="true">
+      <svg viewBox="0 0 84 74" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--green-deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 36 h38 c0 18 -9 26 -19 26 s-19 -8 -19 -26 z" fill="#fff"/>
+        <path d="M58 41 a9 9 0 0 1 0 16"/>
+        <path d="M14 68 h50" stroke="var(--line)" stroke-width="3"/>
+        <path d="M32 24 c-3 -5 3 -8 0 -13" stroke="var(--green)"/>
+        <path d="M46 24 c-3 -5 3 -8 0 -13" stroke="var(--green)"/>
+      </svg>
+    </div>
+    <h2>まずは、1時間だけ</h2>
+    <p>大きな話は、しなくて大丈夫です。<br>「この作業、面倒なんだよね」のひとことから始められます。</p>
+    <p>合わなければ、そこで終わりで構いません。</p>
+    <a class="cta-btn js-mail" href="#">面倒な作業を1つ、相談してみる</a>
+    <p class="cta-note">初回は、いまの業務の流れを聞く時間です。<br>すぐに契約やツール制作を前提にするものではありません。</p>
+    <p class="cta-note">ボタンからメールが開かない場合は、<br><b class="js-mail-text" style="color: var(--green-deep); user-select: all;"></b> まで直接ご連絡ください。</p>
+    <a class="cta-line js-line hidden" href="#" target="_blank" rel="noopener">LINEで相談する</a>
+  </div>
+</section>
+
+<!-- ==================== フッター ==================== -->
+<footer>
+  <div class="wrap">
+    <img class="footer-logo" src="logo.png" alt="きほくコネクト KIHOKU CONNECT">
+    <!-- ▼画像を使わない場合は、上の1行を削除して下のテキストロゴのコメントを外す
+    <p class="footer-logo-text">きほくコネクト</p>
+    -->
+    <p>きほくコネクト｜代表 氏原翔平｜三重県紀北町</p>
+    <p>
+      <a class="js-lemon hidden" href="#" target="_blank" rel="noopener">伊勢路レモン農園</a>
+      <a class="js-portfolio hidden" href="#" target="_blank" rel="noopener" style="margin-left: 14px;">ポートフォリオ</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  // CONFIGの値をリンクに反映する(URLが空のものは非表示のまま)
+  // ============================================================
+  (function () {
+    // メールCTA(件名+本文テンプレート付き)
+    var mailto = "mailto:" + CONFIG.EMAIL
+      + "?subject=" + encodeURIComponent(MAIL_SUBJECT)
+      + "&body=" + encodeURIComponent(MAIL_BODY);
+    document.querySelectorAll(".js-mail").forEach(function (el) {
+      el.href = mailto;
+    });
+
+    // メールアドレスのテキスト表示(タップで全選択できます)
+    document.querySelectorAll(".js-mail-text").forEach(function (el) {
+      el.textContent = CONFIG.EMAIL;
+    });
+
+    // LINE(URLが空なら非表示のまま)
+    if (CONFIG.LINE_URL) {
+      document.querySelectorAll(".js-line").forEach(function (el) {
+        el.href = CONFIG.LINE_URL;
+        el.classList.remove("hidden");
+      });
+    }
+
+    // ポートフォリオ
+    if (CONFIG.PORTFOLIO_URL) {
+      document.querySelectorAll(".js-portfolio").forEach(function (el) {
+        el.href = CONFIG.PORTFOLIO_URL;
+        el.classList.remove("hidden");
+      });
+    }
+
+    // 伊勢路レモン農園
+    if (CONFIG.LEMON_URL) {
+      document.querySelectorAll(".js-lemon").forEach(function (el) {
+        el.href = CONFIG.LEMON_URL;
+        el.classList.remove("hidden");
+      });
+    }
+
+    // 任意表示の単体画像(work1〜4.jpg など):
+    // 読み込めた場合だけ表示し、無ければその画像だけ非表示
+    document.querySelectorAll(".js-optional-img").forEach(function (img) {
+      function hide() { img.style.display = "none"; }
+      if (img.complete) {
+        if (img.naturalWidth === 0) hide();
+      } else {
+        img.addEventListener("error", hide);
+      }
+    });
+
+    // 任意表示の写真(memo.jpg / excel.jpg):
+    // 画像が読み込めたものだけ表示し、1枚も無ければブロックごと非表示のまま
+    document.querySelectorAll(".js-optional-photos").forEach(function (row) {
+      var imgs = row.querySelectorAll("img");
+      var shown = 0;
+
+      imgs.forEach(function (img) {
+        function show() {
+          shown++;
+          row.classList.remove("hidden");
+        }
+        function hide() {
+          img.closest(".ph").classList.add("hidden");
+        }
+        if (img.complete) {
+          img.naturalWidth > 0 ? show() : hide();
+        } else {
+          img.addEventListener("load", show);
+          img.addEventListener("error", hide);
+        }
+      });
+    });
+    // ---------- ミニ診断 ----------
+    // ページ内だけで動く選択式の目安です(API・送信なし)
+    var quizAnswers = {};
+
+    document.querySelectorAll("#quiz .quiz-group").forEach(function (group) {
+      var q = group.getAttribute("data-q");
+      group.querySelectorAll(".quiz-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          group.querySelectorAll(".quiz-chip").forEach(function (c) { c.classList.remove("sel"); });
+          chip.classList.add("sel");
+          quizAnswers[q] = chip.textContent;
+        });
+      });
+    });
+
+    var QUIZ_RESULTS = {
+      henshin: {
+        title: "よくある返信文の型づくり",
+        reason: "同じ内容の返信は、型を1つ作るだけで毎回の書き時間が大きく減ります。",
+        make: "よくある質問への返信テンプレートと、貼って使えるFAQのたたき台。",
+        show: "LINEやメールの返信文、よく聞かれることのメモ。"
+      },
+      chumon: {
+        title: "注文・予約の流れの整理",
+        reason: "注文や予約は入口がバラバラだと転記が増えます。流れを一枚にまとめるところから始めると効きやすい作業です。",
+        make: "注文・予約をひとつにまとめる管理表(スプレッドシート)のたたき台。",
+        show: "注文メモ、予約の受け方がわかるもの(電話・LINE・メールなど)。"
+      },
+      zaiko: {
+        title: "注文・在庫・発送リストの整理",
+        reason: "在庫と発送は情報が分かれているほどミスが出やすい作業です。一枚のリストに寄せるだけで確認が楽になります。",
+        make: "在庫表と発送リストをまとめた管理表のたたき台。",
+        show: "いまの在庫表、発送リスト、請求書・納品書。"
+      },
+      sns: {
+        title: "商品説明・SNS投稿の型づくり",
+        reason: "毎回ゼロから書く文章は、型があるだけで書く時間が大きく減り、続けやすさにも直結します。",
+        make: "商品説明とSNS投稿の「型」。埋めるだけで下書きができる土台。",
+        show: "商品ページ、最近のSNS投稿。"
+      },
+      recipe: {
+        title: "レシピ・使い方発信の型づくり",
+        reason: "レシピや使い方の発信は「続かない」が一番の壁です。型と小さな計画があると、無理なく続けられます。",
+        make: "レシピ記事の型と、月に数本の発信計画のたたき台。",
+        show: "過去に書いたレシピや使い方の説明、お客さんによく聞かれること。"
+      },
+      report: {
+        title: "月次レポート・振り返りの型づくり",
+        reason: "振り返りは形式が毎回違うと時間がかかります。同じ型に数字を入れるだけの形にすると続きます。",
+        make: "月ごとの数字と出来事を同じ形式で残せる、振り返りシートの型。",
+        show: "いま作っているレポートや、数字のメモ。"
+      },
+      form: {
+        title: "Googleフォームでの受付整理",
+        reason: "紙やメッセージでの受付は、転記と聞き直しが増えがちです。入口をフォームにまとめると、その両方が減ります。",
+        make: "必要な項目だけに絞った受付フォームのたたき台。",
+        show: "注文メモ、受付のときにいつも聞いている項目のメモ。"
+      },
+      sheet: {
+        title: "スプレッドシート管理表の見直し",
+        reason: "すでにExcelやスプレッドシートがあるなら、作り直すより「いまの表を見やすく整える」のが近道です。",
+        make: "いまの表をもとに、入力しやすく・探しやすく整理した管理表。",
+        show: "よく使っているExcel・スプレッドシートを、そのまま。"
+      },
+      manual: {
+        title: "スタッフに任せるための業務マニュアル化",
+        reason: "人に任せられないのは、多くの場合「型がない」だけです。手順を一度書き出すと、任せられる作業が見えてきます。",
+        make: "任せたい作業の手順を書き出した、業務マニュアルのたたき台。",
+        show: "任せたい作業のメモ、いまの手順がわかるもの(口頭でも大丈夫です)。"
+      },
+      line: {
+        title: "LINE・ニュースレター配信の導線整理",
+        reason: "発信は「届く導線」があると、書いたものがそのままお客さんとの接点になります。",
+        make: "配信の型と、月の配信計画のたたき台。",
+        show: "いまのLINE公式やメルマガの配信内容(あれば)。"
+      },
+      yoyaku: {
+        title: "予約前ヒアリング・宿泊前メッセージの整理",
+        reason: "予約前後のやり取りは、同じ質問と同じ案内の繰り返しになりがちです。型とフォームで、確認の往復が減ります。",
+        make: "宿泊前メッセージの型と、予約前ヒアリングフォームのたたき台。",
+        show: "いま送っている案内文、お客さんによく聞かれること。"
+      },
+      flow: {
+        title: "まず業務の流れを一緒に見る",
+        reason: "候補を1つに絞る前に、業務の流れを一度見せてもらうのが確実です。1時間のヒアリングで、改善候補を3つ書き出します。",
+        make: "ヒアリングをもとに、改善候補を3つ書き出したメモ。",
+        show: "普段使っている道具(紙のメモ・Excel・LINEなど)を、そのまま。"
+      }
+    };
+
+    // 1問目で大枠を決め、3問目(困りごと)と4問目(道具)で出し分け
+    function quizDecide(a) {
+      var q1 = a.q1, q3 = a.q3 || "", q4 = a.q4 || "";
+      var excel = (q4 === "Excel・スプレッドシート");
+      var makase = (q3 === "人に任せられない");
+      var chirakari = (q3 === "どこに情報があるか分からない");
+
+      switch (q1) {
+        case "注文・予約の整理":
+          if (q4 === "紙" || q4 === "LINE" || q4 === "メール") return "form";
+          if (makase) return "manual";
+          if (chirakari) return excel ? "sheet" : "flow";
+          return "chumon";
+        case "問い合わせ返信":
+          if (makase) return "manual";
+          return "henshin";
+        case "在庫・発送管理":
+          if (q3 === "ミスが起きる") return "zaiko";
+          if (excel) return "sheet";
+          if (chirakari) return "sheet";
+          if (makase) return "manual";
+          return "zaiko";
+        case "SNSや商品説明を書くこと":
+          return "sns";
+        case "レシピや使い方の発信":
+          if (q4 === "LINE") return "line";
+          return "recipe";
+        case "口コミ返信や宿泊前メッセージ":
+          return "yoyaku";
+        case "レポートや振り返り":
+          return "report";
+        case "スタッフに任せるためのマニュアル作り":
+          return "manual";
+        default: // その他
+          if (makase) return "manual";
+          if (excel) return "sheet";
+          return "flow";
+      }
+    }
+
+    var FREQ_TEXT = {
+      "毎日": "ほぼ毎日発生していて、",
+      "週に数回": "頻繁に発生していて、",
+      "月に数回": "定期的に発生していて、",
+      "繁忙期だけ": "繁忙期に集中していて、"
+    };
+    var TROUBLE_TEXT = {
+      "時間がかかる": "時間を取られている作業です。",
+      "ミスが起きる": "ミスが起きやすい作業です。",
+      "人に任せられない": "人に任せにくい作業です。",
+      "同じことを何度も書いている": "同じことの繰り返しになっている作業です。",
+      "どこに情報があるか分からない": "情報が散らばっている作業です。"
+    };
+    var GOAL_TEXT = {
+      "発信を増やしたい": "発信",
+      "接客や営業に時間を使いたい": "接客や営業",
+      "商品づくりに集中したい": "商品づくり",
+      "家族や休みに時間を使いたい": "家族や休みの時間"
+    };
+
+    var quizBtn = document.getElementById("quiz-btn");
+    if (quizBtn) {
+      quizBtn.addEventListener("click", function () {
+        if (!quizAnswers.q1) {
+          alert("1問目(いま一番面倒に感じている作業)を選んでください。");
+          return;
+        }
+        var key = quizDecide(quizAnswers);
+        var r = QUIZ_RESULTS[key];
+
+        var why = "選んだ作業は、" +
+          (FREQ_TEXT[quizAnswers.q2] || "") +
+          (TROUBLE_TEXT[quizAnswers.q3] || "手間を感じている作業です。") +
+          r.reason;
+        if (quizAnswers.q5 && GOAL_TEXT[quizAnswers.q5]) {
+          why += "うまくいけば、空いた時間を" + GOAL_TEXT[quizAnswers.q5] + "に回せます。";
+        }
+
+        document.getElementById("qr-title").textContent = r.title;
+        document.getElementById("qr-why").textContent = why;
+        document.getElementById("qr-make").textContent = r.make;
+        document.getElementById("qr-show").textContent = r.show;
+
+        // 診断結果入りの相談メールを作成
+        var body =
+"氏原さんへ\nAI導入支援ページのミニ診断から連絡しました。\n\n" +
+"【診断で選んだ内容】\n" +
+"一番面倒な作業:" + quizAnswers.q1 + "\n" +
+"頻度:" + (quizAnswers.q2 || "未選択") + "\n" +
+"困りごと:" + (quizAnswers.q3 || "未選択") + "\n" +
+"使っている道具:" + (quizAnswers.q4 || "未選択") + "\n" +
+"時間ができたら:" + (quizAnswers.q5 || "未選択") + "\n\n" +
+"【出た候補】\n" + r.title + "\n\n" +
+"お名前:\n事業名:\n業種:\n希望する相談方法:";
+
+        document.getElementById("qr-mail").href =
+          "mailto:" + CONFIG.EMAIL +
+          "?subject=" + encodeURIComponent("業務改善の相談(ミニ診断より)") +
+          "&body=" + encodeURIComponent(body);
+
+        var result = document.getElementById("quiz-result");
+        result.hidden = false;
+        result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+  })();
+</script>
+
+<!-- ============================================================
+  【公開前チェックリスト】
+
+  ■ アップロードするファイル(すべて index.html と同じ場所=リポジトリ直下)
+
+    ▼必要なファイル(8つ)
+    1. index.html  : このファイル
+    2. logo.png    : きほくコネクトのロゴ(ファーストビューとフッター)
+    3. profile.jpg : 顔写真(ミニプロフィールと「相談を受ける人」の2箇所)
+    4. farm.jpg    : 紀北町の風景写真(プロフィール下)
+    5. work1.jpg   : 実績サムネイル(伊勢路レモン農園)
+    6. work2.jpg   : 実績サムネイル(まちライブラリー@きほく)
+    7. work3.jpg   : 実績サムネイル(きほくナイト)
+    8. work4.jpg   : 実績サムネイル(発送最適化くん)
+
+    ▼任意ファイル(あれば表示、無ければ自動で非表示。HTMLの編集は不要)
+    9.  memo.jpg   : 手書きの注文メモの写真(個人情報はぼかす)
+    10. excel.jpg  : よく使っているExcel画面(数字や名前はぼかす)
+
+  ■ リンク設定(HTML上部の CONFIG)
+    ・EMAIL         : 設定済み(kihokuconnect@gmail.com)
+    ・LEMON_URL     : 設定済み(伊勢路レモン農園LP)
+    ・LINE_URL      : AI支援用LINE窓口ができたらURLを入れる(空の間は自動で非表示)
+    ・PORTFOLIO_URL : ポートフォリオサイトができたらURLを入れる(空の間は非表示)
+
+  ■ 公開後の動作確認(スマホ実機で)
+    ・CTAボタン → メールアプリが件名・テンプレート付きで開くか
+    ・ミニ診断 → 1問目を選んで「候補を見てみる」→ 結果と相談メールボタンが出るか
+    ・写真8枚がすべて表示されているか
+
+  ■ その他
+    ・ロゴを画像からテキストに戻す場合は、HTML内の
+      「▼画像を使わない場合は」コメント箇所で切り替え可能
+    ・メール件名・本文はHTML上部の MAIL_SUBJECT / MAIL_BODY で変更可能
+    ・OGP画像(SNSシェア用)は未設定。必要なら後から <head> に追加
+============================================================ -->
+
+</body>
+</html>
