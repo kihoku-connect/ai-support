@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>その注文メモ、表になります｜AI・業務改善の相談窓口｜きほくコネクト（三重県紀北町）</title>
+<title>そのめんどう、AIでいただきます｜AI・業務改善の相談窓口｜きほくコネクト（三重県紀北町）</title>
 <meta name="description" content="注文メモ、在庫表、いつもの返信文。三重県紀北町から、地域の小さな事業者さんの面倒な作業を、AIと小さな道具で1つずつ減らします。初回1時間の相談は無料です。">
 <link rel="canonical" href="https://kihoku-connect.github.io/ai-support/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kihoku-connect.github.io/ai-support/">
 <meta property="og:site_name" content="きほくコネクト">
-<meta property="og:title" content="その注文メモ、表になります。">
+<meta property="og:title" content="そのめんどう、AIでいただきます。">
 <meta property="og:description" content="三重県紀北町から、小さな事業者さんの面倒な作業を1つずつ減らします。初回1時間の相談は無料。">
 <meta property="og:image" content="https://kihoku-connect.github.io/ai-support/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#8EDBFF">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 
 <!-- ============================================================
   CONFIG：リンクとアドレスは、ここだけ書き換えればOK
@@ -37,11 +37,11 @@
 
 <style>
 :root{
-  --ink:#12313D; --sea:#0E4A5B; --deep:#0A3947; --foam:#E9F2EF; --orange:#FF8B2E; --leaf:#1F6B50; --white:#fff; --soft:#48626C; --rule:#C6D5D6; --mark:#FFD9B5;
-  --head:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --ink:#0F2F4F; --sky:#8EDBFF; --sea:#45BFF2; --foam:#E3F6FF; --orange:#FF8B2E; --sun:#FFD93B; --mint:#93E6C3; --coral:#FF9E8C; --leaf:#0B5C8A; --white:#fff; --soft:#45617A; --rule:#C5DDEA; --mark:#FFE98A;
+  --head:"Mochiy Pop One","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
   --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
   --hand:"Yomogi","Klee","Hiragino Maru Gothic ProN",cursive;
-  --r:16px;
+  --r:24px;
 }
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -53,18 +53,27 @@ a{color:inherit;text-underline-offset:4px}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.sea :focus-visible,.demo .again:focus-visible{outline-color:var(--orange)}
 .card :focus-visible{outline-color:var(--ink)}
 [hidden]{display:none!important}
 .in{max-width:1120px;margin-inline:auto}
 .band{padding:clamp(60px,7.5vw,104px) max(5vw,20px)}
 .foam{background:var(--foam)}
-.sea{background:var(--sea);color:var(--white)}
-h1,h2,h3{font-family:var(--head);font-weight:800;text-wrap:balance}
-h1{font-size:clamp(38px,5.4vw,68px);line-height:1.2;letter-spacing:-.02em}
+.sea{background:var(--sea)}
+.sunny{background:var(--sun)}
+.minty{background:var(--mint)}
+/* 波の境目：前の面の上に、次の面の波がかぶさる */
+.wave{position:relative}
+.wave::before{content:"";position:absolute;inset:-21px 0 auto;height:22px;background:inherit;--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22' viewBox='0 0 120 22'%3E%3Cpath d='M0 22V11C20 11 20 1 30 1S45 11 60 11S80 1 90 1S105 11 120 11V22z'/%3E%3C/svg%3E");-webkit-mask:var(--w) repeat-x 0 0/120px 22px;mask:var(--w) repeat-x 0 0/120px 22px;animation:wave 5s linear infinite}
+@keyframes wave{to{-webkit-mask-position:120px 0;mask-position:120px 0}}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-wrap:balance}
+h1 .ai{background:var(--sun);border-radius:.22em;padding:0 .14em;margin-right:.06em}
+h1{font-size:clamp(36px,4.7vw,60px);line-height:1.22;letter-spacing:-.01em}
 h1 span{display:block;white-space:nowrap}
-h1 i{display:inline-block;font-style:normal;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-h1 i.hw{font-family:var(--hand);font-weight:400;transform:translateY(calc(var(--n)*4px)) rotate(calc(var(--n)*7deg))}
+h1 i,#dt i{display:inline-block;font-style:normal}
+h1 i{animation:hop .6s calc(var(--k)*55ms) both cubic-bezier(.3,1.7,.5,1)}
+@keyframes hop{from{transform:translateY(.7em) scale(.5) rotate(-14deg);opacity:0}}
+#dt i{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+#dt i.hw{font-family:var(--hand);transform:translateY(calc(var(--n)*4px)) rotate(calc(var(--n)*7deg))}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h2{font-size:clamp(28px,3.6vw,42px);line-height:1.35;letter-spacing:-.01em}
 h2 span{display:inline-block}
@@ -72,11 +81,13 @@ h2:focus{outline:none}
 h3{font-size:20px;line-height:1.5}
 .lead{margin-top:16px;max-width:36em}
 .small{font-size:15px;line-height:1.7;color:var(--soft)}
-.sea .small,.demo .under .small{color:var(--foam)}
+.sea .small,.sunny .small,.minty .small,.demo .under .small{color:var(--ink)}
+.sunny .slip .small,.sea .card .small{color:var(--soft)}
+.sunny .qn,.sunny .res dt,.sunny .res .small,.sunny .res p{color:var(--ink)}
 
 /* ボタン：オレンジは「相談」だけに使う */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:12px 28px;border:0;border-radius:999px;background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none;text-align:center;line-height:1.4;transition:transform .15s,background .15s}
-.btn:hover{background:#FFA257;transform:translateY(-2px)}
+.btn:hover{background:#FFA257;transform:translateY(-3px) rotate(-1deg)}
 .btn:active{transform:translateY(1px)}
 .btn.line{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .btn.line:hover{background:var(--foam)}
@@ -84,9 +95,9 @@ h3{font-size:20px;line-height:1.5}
 .link{min-height:44px;border:0;background:none;text-decoration:underline;font-size:15px;font-weight:700;text-underline-offset:4px}
 
 /* ヘッダー */
-.top{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:1px solid var(--rule);padding:6px max(5vw,20px)}
+.top{position:sticky;top:0;z-index:10;background:var(--white);padding:6px max(5vw,20px)}
 .top .in{display:flex;align-items:center;gap:20px;min-height:56px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;margin-right:auto;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:400;margin-right:auto;min-height:44px}
 .brand img{width:50px}
 .top nav{display:flex;align-items:center;gap:24px}
 .top nav a:not(.btn){font-size:15px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
@@ -94,24 +105,56 @@ h3{font-size:20px;line-height:1.5}
 .top nav .btn{min-height:46px;padding:8px 22px}
 .sp{display:none!important}
 
-/* 最初の画面 */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46vw);align-items:center;padding-left:max(5vw,20px,calc(50vw - 560px))}
-.say{padding:40px 40px 84px 0}
-.kind{font-weight:700;color:var(--leaf)}
+/* 最初の画面：空と海とマンボウ */
+.hero{position:relative;background:var(--sky);padding:0 max(5vw,20px);overflow:clip}
+.hero .in{position:relative;height:770px}
+.sun{position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:var(--sun)}
+.cloud{position:absolute;width:150px;height:46px;border-radius:99px;background:var(--white);animation:drift 26s linear infinite alternate}
+.cloud::before{content:"";position:absolute;left:34px;bottom:14px;width:66px;height:66px;border-radius:50%;background:inherit}
+.cloud.a{left:47%;top:64px}.cloud.b{left:80%;top:210px;scale:.7;animation-duration:34s}
+@keyframes drift{to{transform:translateX(110px)}}
+.yama{position:absolute;right:0;bottom:270px;width:min(62%,900px);height:210px}
+.umi{position:absolute;inset:auto 0 0;height:275px;background:var(--sea)}
+.say{position:relative;z-index:2;padding-top:52px;max-width:600px}
+.kind{font-weight:700}
 .kind span{display:inline-block}
-.hero .kind{color:var(--mark)}
-.hero .btn.line{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
-.hero .btn.line:hover{background:var(--deep)}
-.say h1{margin:8px 0 16px}
-.say .acts{margin-top:24px}
-.say .small{margin-top:12px}
-.view{width:100%;height:100%;min-height:440px;max-height:560px;object-fit:cover;object-position:78% 60%;border-radius:0 0 0 72px}
-.demo{overflow-x:clip;background:var(--sea);color:var(--white);padding:0 max(5vw,20px) 36px}
-.demo .in{position:relative;top:-40px;margin-bottom:-40px}
-.tabs{display:inline-flex;gap:4px;background:var(--white);border-radius:999px;padding:6px;box-shadow:0 0 0 3px var(--sea)}
+.say h1{margin:8px 0 14px}
+.say .acts{margin-top:22px}
+.say .small{margin-top:10px;color:var(--ink)}
+.fish{position:absolute;z-index:1;left:54%;top:150px;width:470px;animation:puka 5s ease-in-out infinite;border:0;background:none;padding:0;display:block}
+.fish svg{overflow:visible;width:100%}
+@keyframes puka{50%{transform:translateY(-16px) rotate(1.5deg)}}
+.fin{animation:fin 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+@keyframes fin{50%{transform:rotate(16deg) scaleX(.86)}}
+.tail{animation:tail 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+@keyframes tail{50%{transform:scaleX(.72)}}
+.blink{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:50% 60%}
+@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+.mouth{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.3);transition:transform .22s cubic-bezier(.3,1.7,.5,1)}
+.fish.aan .mouth{transform:scale(1.3)}
+.fish.aan .lips{opacity:0}
+.bits{position:absolute;z-index:2;left:0;bottom:28px;width:52%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px;list-style:none}
+.bits.up{z-index:4}
+.bits li{animation:puka 4.4s calc(var(--k)*-.9s) ease-in-out infinite}
+.bits button{display:block;width:100%;min-height:84px;padding:12px 10px;border:0;background:var(--white);font:400 20px/1.35 var(--hand);rotate:var(--t);transition:rotate .2s,scale .2s,background .2s}
+.bits button:hover{background:var(--mark);rotate:0deg;scale:1.07}
+.bits button.ate{visibility:hidden}
+.speech{position:absolute;z-index:3;left:57%;right:0;bottom:26px;background:var(--white);border-radius:var(--r);padding:16px 22px;min-height:92px;display:flex;flex-direction:column;justify-content:center}
+.speech b{font:400 21px/1.45 var(--head)}
+.speech.new{animation:pop .45s both cubic-bezier(.3,1.7,.5,1)}
+.speech .small{line-height:1.55}
+.think i{font-style:normal;animation:ten .75s infinite alternate}.think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}
+@keyframes ten{from{opacity:.15}}
+.speech button{align-self:flex-start}
+.bub{position:absolute;z-index:4;border-radius:50%;pointer-events:none}
+.demo{overflow-x:clip;background:var(--sea);padding:34px max(5vw,20px) 84px}
+.demo .in{position:relative}
+.demo h2{margin-bottom:18px;min-height:1.35em}
+#dt span{display:inline-block;white-space:nowrap}
+.tabs{display:inline-flex;gap:4px;background:var(--white);border-radius:999px;padding:6px}
 .tabs button{min-height:46px;padding:8px 22px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:15px;font-weight:700;transition:background .15s}
 .tabs button:hover{background:var(--foam)}
-.tabs button[aria-pressed=true]{background:var(--sea);color:var(--white)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--white)}
 .stage{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:34px 0 22px;color:var(--ink)}
 .memo{position:relative;background:var(--white);padding:34px 26px 24px;font:400 clamp(21px,2.1vw,27px)/1.85 var(--hand);transform:rotate(-2.5deg);min-height:250px;word-break:normal}
 .memo::before{content:"";position:absolute;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;background:var(--orange);opacity:.9;transform:rotate(2deg)}
@@ -122,7 +165,7 @@ h3{font-size:20px;line-height:1.5}
 .tok.hit{animation:hit .35s}
 @keyframes hit{50%{background-color:var(--mark)}}
 /* 読み取りの光 */
-.scan{position:absolute;inset:0 0 auto;height:64px;margin-top:-64px;pointer-events:none;border-bottom:3px solid var(--leaf);background:linear-gradient(transparent,#1F6B5040)}
+.scan{position:absolute;inset:0 0 auto;height:64px;margin-top:-64px;pointer-events:none;border-bottom:3px solid var(--orange);background:linear-gradient(transparent,#FF8B2E55)}
 .memo.clip{overflow:clip;overflow-clip-margin:14px}
 .sheet{background:var(--white);border-radius:var(--r);overflow:hidden;min-height:300px;display:flex;flex-direction:column}
 .sheet .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;background:var(--foam);color:var(--leaf);font-weight:700;padding:10px 18px}
@@ -141,8 +184,8 @@ td.calc span{display:inline-block;background:var(--mark);border-radius:8px;paddi
 .fly{position:absolute;left:0;top:0;z-index:3;font:700 17px/1.4 var(--body);background:var(--orange);border-radius:8px;padding:2px 8px;pointer-events:none;white-space:nowrap}
 .under{display:flex;gap:12px 28px;align-items:center;justify-content:space-between}
 .under .small{max-width:46em}
-.again{flex:none;min-height:48px;padding:8px 22px;border:2px solid var(--white);border-radius:999px;background:transparent;font-weight:700}
-.again:hover{background:var(--deep)}
+.again{flex:none;min-height:48px;padding:8px 22px;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:700}
+.again:hover{background:var(--sky)}
 .go2{display:flex;flex-wrap:wrap;gap:12px;flex:none}
 .mine{min-height:48px;padding:8px 22px;border:2px solid var(--white);border-radius:999px;background:var(--white);color:var(--ink);font-weight:700}
 .mine:hover{background:var(--mark)}
@@ -159,19 +202,24 @@ td.pop span{animation:pop .45s var(--d,0s) both cubic-bezier(.3,1.6,.5,1)}
 /* できること */
 .how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
 .how .lead+.lead{margin-top:12px}
-.list{list-style:none}
-.list li{padding:22px 0;border-top:2px solid var(--ink)}
-.list li:last-child{border-bottom:2px solid var(--ink)}
+.list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.list li{padding:24px 22px;border-radius:var(--r);background:var(--c);transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.list li:hover{transform:rotate(-1.5deg) scale(1.02)}
+.list svg{width:74px;height:74px;margin-bottom:12px}
+.list li:hover svg{animation:furi .5s}
+@keyframes furi{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 .list p{margin-top:4px}
 
 /* 診断：答えが右の相談メモに書きたまっていく */
 .quiz{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
 .qn{font-weight:700;color:var(--leaf)}
+.track{position:relative;height:58px;margin-bottom:10px;border-bottom:4px dotted var(--ink)}
+.track svg{position:absolute;bottom:3px;left:0;width:58px;height:58px;overflow:visible;transition:left .7s cubic-bezier(.4,1.3,.5,1)}
 .q{min-height:400px}
 .q h2{margin:4px 0 22px}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .chips button{min-height:56px;padding:12px 20px;border:2px solid var(--ink);border-radius:var(--r);background:var(--white);font-weight:700;text-align:left;line-height:1.5;transition:background .15s,transform .15s}
-.chips button:hover{background:var(--mark);transform:translateY(-2px)}
+.chips button:hover{background:var(--foam);transform:translateY(-3px) rotate(-1deg)}
 .chips button:active{transform:translateY(1px)}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--white)}
 .res>*{animation:rise .5s both cubic-bezier(.2,.8,.3,1)}
@@ -182,14 +230,14 @@ td.pop span{animation:pop .45s var(--d,0s) both cubic-bezier(.3,1.6,.5,1)}
 .time{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:18px 0;margin-bottom:24px}
 .mins{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .mins button{min-width:62px;min-height:48px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-weight:700}
-.mins button:hover{background:var(--mark)}
+.mins button:hover{background:var(--foam)}
 .mins button[aria-pressed=true]{background:var(--ink);color:var(--white)}
 .sum:not(:empty){margin-top:14px;font-weight:700}
-.sum strong{font:800 42px/1.1 var(--head);margin:0 4px}
+.sum strong{font:400 42px/1.1 var(--head);margin:0 4px}
 .sum small{display:block;margin-top:4px;font-size:15px;line-height:1.7;font-weight:500;color:var(--soft)}
 .slip{position:relative;background:var(--white);padding:36px 28px 24px}
 .slip::before{content:"";position:absolute;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;background:var(--orange);opacity:.9;transform:rotate(-2deg)}
-.slip b{font:800 20px/1.5 var(--head)}
+.slip b{font:400 20px/1.5 var(--head)}
 .slip ol{list-style:none;margin-top:8px}
 .slip button{display:block;width:100%;min-height:74px;padding:8px 0 4px;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left}
 .slip button:disabled{cursor:default}
@@ -209,19 +257,27 @@ td.pop span{animation:pop .45s var(--d,0s) both cubic-bezier(.3,1.6,.5,1)}
 .pic img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
 .tall .pic{padding:26px 26px 0}
 .tall .pic img{border-radius:var(--r) var(--r) 0 0}
-.w:hover img{transform:scale(1.03)}
+.pic{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.w:hover .pic{transform:rotate(-1.2deg) scale(1.02)}
 .w h3{margin-top:14px;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:6px}
 .w p{margin-top:6px}
 
 /* 人 */
 .who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-.who>img{width:100%;border-radius:var(--r)}
+.face{position:relative;display:block;width:100%;border:0;background:none;padding:0;text-align:center}
+.face img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;animation:moko 9s ease-in-out infinite alternate}
+@keyframes moko{to{border-radius:54% 46% 45% 55%/46% 55% 45% 54%}}
+.face span{display:inline-block;margin-top:14px;padding:6px 18px;border-radius:99px;background:var(--white);font-size:15px;font-weight:700}
+.face:hover span{background:var(--sun)}
+.face.turn img{animation:turn .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes turn{from{transform:rotate(-14deg) scale(.7)}}
 .who p{margin-top:14px;max-width:40em}
 .home{display:flex;align-items:center;gap:22px;background:var(--white);color:var(--ink);border-radius:var(--r);padding:20px 26px;margin-top:28px;text-decoration:none;transition:transform .15s}
 .home:hover{transform:translateY(-3px)}
 .home img{width:96px;flex:none}
-.home b{display:block;font:800 20px/1.5 var(--head)}
+.home b{display:block;font:400 20px/1.5 var(--head)}
 .home .go{margin-left:auto;flex:none;width:32px}
+.home b{word-break:auto-phrase}
 .also{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:12px}
 .also a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 
@@ -241,6 +297,8 @@ details[open] summary::after{transform:translateY(5px) rotate(225deg)}
 details p{padding:0 44px 20px 0}
 
 /* 相談 */
+#contact{overflow-x:clip}
+.guest{width:210px;margin:26px 0 0;animation:puka 5s ease-in-out infinite;overflow:visible}
 .ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
 .card{background:var(--white);color:var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,36px)}
 .card label{display:block;font-weight:700}
@@ -250,9 +308,9 @@ details p{padding:0 44px 20px 0}
 .card ::placeholder{color:#64777E;opacity:1}
 .card .small{color:var(--soft);margin-bottom:14px}
 .hour{list-style:none;counter-reset:h;margin:18px 0}
-.hour li{counter-increment:h;display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #4C7885;font-weight:700}
-.hour li:last-child{border-bottom:1px solid #4C7885}
-.hour li::before{content:counter(h);flex:none;width:32px;height:32px;border-radius:50%;background:var(--foam);color:var(--sea);text-align:center;line-height:32px}
+.hour li{counter-increment:h;display:flex;gap:14px;align-items:center;padding:10px 0;border-top:2px solid var(--ink);font-weight:700}
+.hour li:last-child{border-bottom:2px solid var(--ink)}
+.hour li::before{content:counter(h);flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--white);text-align:center;line-height:32px}
 .hour+p,.home span{text-wrap:wrap;word-break:normal;line-break:strict}
 .card #sent{margin:12px 0 0}
 .card #sent:empty{display:none}
@@ -268,12 +326,18 @@ footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:820px){
   .pc{display:none!important}.sp{display:inline-flex!important}
   .top nav{gap:16px}.top .in{min-height:52px;gap:10px}.brand img{width:44px}
-  .hero{grid-template-columns:minmax(0,1fr);padding:0}
-  .say{padding:22px max(5vw,20px) 24px}
+  .hero .in{height:auto;padding-bottom:26px}
+  .say{padding-top:20px}
+  .sun{width:120px;height:120px;right:-34px;top:-30px}.cloud.a{left:60%;top:18px;scale:.5}.cloud.b{display:none}
+  .umi{height:444px}.yama{width:100%;height:84px;bottom:440px}
+  .fish{position:relative;left:auto;top:auto;width:min(66%,290px);margin:22px 0 -14px auto}
+  .speech{position:relative;left:auto;bottom:auto;min-height:104px;padding:12px 18px}
+  .speech b{font-size:19px}
+  .bits{position:relative;bottom:auto;width:100%;margin-top:18px;gap:12px 10px}
+  .bits button{min-height:76px;font-size:18px;padding:8px 4px}
   .say h1{margin:4px 0 12px}
   .say .acts{margin-top:18px}
-  .view{min-height:0;height:210px;border-radius:0;object-position:78% 70%}
-  .demo .in{top:-30px;margin-bottom:-30px}
+  .demo{padding-top:24px;padding-bottom:70px}
   .tabs{display:flex}.tabs button{flex:1 1 auto;padding:8px 6px}
   .stage{grid-template-columns:minmax(0,1fr);gap:18px;padding:30px 0 18px}
   .memo{min-height:0;padding:22px 18px 12px;line-height:1.7;margin-inline:4px}
@@ -288,14 +352,16 @@ footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
   .w:not(.big,.tall){display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:16px;align-content:start}
   .w:not(.big,.tall) .pic{grid-row:1/3;align-self:start}.w:not(.big,.tall) h3{margin-top:0}
   .steps{grid-template-columns:minmax(0,1fr)}.steps svg{height:100px;margin-bottom:10px}
-  .who>img{aspect-ratio:5/4;object-fit:cover;object-position:50% 30%}
+  .face img{width:min(86%,340px);margin-inline:auto}
+  .guest{width:150px}
   .bar{display:block;position:fixed;inset:auto 0 0;z-index:9;background:var(--white);border-top:1px solid var(--rule);padding:8px 20px calc(8px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
   .bar.on{transform:none;visibility:visible}
   .bar .btn{width:100%;min-height:52px}
   footer{padding-bottom:96px}
 }
+@media(max-width:560px){.list{grid-template-columns:minmax(0,1fr);gap:14px}.list li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;padding:20px 18px}.list svg{width:64px;height:64px;grid-row:1/3}}
 @media(max-width:480px){.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chips button{padding:10px 12px;font-size:15px}.mins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.mins button{min-width:0;padding:8px 2px;font-size:15px;white-space:nowrap}.btn{width:100%}.home{padding:18px;gap:14px}.home img{width:64px}.home .go{width:24px}.card label i{display:block;margin:0}}
-@media(max-width:360px){.try-t th,.try-t td{padding-inline:6px;font-size:15px}h1{font-size:33px}.brand{font-size:15px;gap:6px;white-space:nowrap}.brand img{width:34px}.top nav{gap:10px}}
+@media(max-width:360px){.try-t th,.try-t td{padding-inline:6px;font-size:15px}h1{font-size:30px}.bits button{font-size:16px}.brand{font-size:15px;gap:6px;white-space:nowrap}.brand img{width:34px}.top nav{gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -314,17 +380,46 @@ footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 </div></header>
 
 <main id="top">
-<section class="hero sea">
-  <div class="say">
-    <p class="kind"><span>小さな事業者のための、</span><span>AI・業務改善の相談窓口</span></p>
-    <h1 id="h1"><span>その注文メモ、</span><span>表になります。</span></h1>
-    <p>注文、返信、在庫。毎日の面倒な作業を、AIと小さな道具で1つずつ減らします。三重県紀北町の、きほくコネクトです。</p>
-    <div class="acts"><a class="btn" href="#contact">1時間、無料で相談する</a><a class="btn line" href="#quiz">30秒で診断する</a></div>
-    <p class="small">相談だけで終わっても構いません。資料の準備も要りません。</p>
+<section class="hero" id="hero">
+  <div class="sun" aria-hidden="true"></div><div class="cloud a" aria-hidden="true"></div><div class="cloud b" aria-hidden="true"></div>
+  <svg class="yama" viewBox="0 0 900 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210L150 96l70 44L380 20l120 92 74-48 150 96 80-44 96 70v24z" fill="#5CC79A"/><path d="M200 210l170-92 130 70 150-60 250 82z" fill="#3FAE83"/></svg>
+  <div class="umi wave" aria-hidden="true"></div>
+  <div class="in">
+    <div class="say">
+      <p class="kind"><span>小さな事業者のための、</span><span>AI・業務改善の相談窓口</span></p>
+      <h1 aria-label="そのめんどう、AIでいただきます。"><span aria-hidden="true"><i style="--k:0">そ</i><i style="--k:1">の</i><i style="--k:2">め</i><i style="--k:3">ん</i><i style="--k:4">ど</i><i style="--k:5">う</i><i style="--k:6">、</i></span><span aria-hidden="true"><i style="--k:7" class="ai">AI</i><i style="--k:8">で</i><i style="--k:9">い</i><i style="--k:10">た</i><i style="--k:11">だ</i><i style="--k:12">き</i><i style="--k:13">ま</i><i style="--k:14">す</i><i style="--k:15">。</i></span></h1>
+      <p>注文、返信、在庫。毎日の面倒な作業を、AIと小さな道具で1つずつ減らします。三重県紀北町の、きほくコネクトです。</p>
+      <div class="acts"><a class="btn" href="#contact">1時間、無料で相談する</a><a class="btn line" href="#quiz">30秒で診断する</a></div>
+      <p class="small">相談だけで終わっても構いません。資料の準備も要りません。</p>
+    </div>
+    <div class="fish" id="fish" aria-hidden="true">
+      <svg viewBox="0 0 460 440"><g id="manbo" stroke="#0F2F4F" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M232 112C238 62 262 16 290 14c26-2 32 52 30 112z" fill="#5C9BE8"/>
+        <path d="M240 340c2 40 20 78 44 80 22 2 30-40 28-88z" fill="#5C9BE8"/>
+        <g class="tail"><path d="M340 122c26-22 58-8 56 18 26 0 38 28 22 46 22 12 22 42 0 54 16 18 4 46-22 46 2 28-32 42-56 20z" fill="#BFDDFB"/><path d="M364 164l24-10M370 200l34-6M370 236l34 8M362 270l26 14" fill="none" stroke-width="6"/></g>
+        <path d="M44 232C44 146 122 96 214 96c98 0 152 54 152 132 0 82-58 130-152 130C116 358 44 314 44 232z" fill="#86BDF7"/>
+        <path d="M49 250c40-14 78 16 126 10 58-8 112-40 186-8-10 66-64 102-147 102-90 0-157-38-165-104z" fill="#fff" stroke="none"/>
+        <path d="M44 232C44 146 122 96 214 96c98 0 152 54 152 132 0 82-58 130-152 130C116 358 44 314 44 232z" fill="none"/>
+        <path class="fin" d="M226 212c26-20 56-12 58 10 2 24-34 34-58 14-8-8-8-18 0-24z" fill="#5C9BE8" stroke-width="7"/>
+        <g stroke="none"><ellipse cx="156" cy="238" rx="21" ry="13" fill="#FFA9A0"/>
+        <g class="blink"><g class="eye"><circle cx="122" cy="200" r="15" fill="#0F2F4F"/><circle cx="117" cy="194" r="5.5" fill="#fff"/></g></g></g>
+        <g class="mouth"><ellipse cx="46" cy="236" rx="34" ry="38" fill="#FFB3C4" stroke-width="8"/><ellipse cx="46" cy="238" rx="17" ry="21" fill="#0F2F4F" stroke="none"/></g>
+        <g class="lips" fill="#FFB3C4" stroke-width="7"><ellipse cx="42" cy="246" rx="19" ry="12"/><ellipse cx="38" cy="226" rx="24" ry="13"/></g>
+      </g></svg>
+    </div>
+    <div class="speech" id="speech" role="status"><b>面倒なメモを、押してみて。</b><span class="small">AIが整理する様子を、マンボウで見せる遊びの見本です。</span></div>
+    <ul class="bits" id="bits" aria-label="めんどうな作業のメモ">
+      <li style="--k:0;--t:-4deg"><button type="button">注文メモの書き写し</button></li>
+      <li style="--k:1;--t:3deg"><button type="button">いつも同じ返信</button></li>
+      <li style="--k:2;--t:-2deg"><button type="button">在庫の数え直し</button></li>
+      <li style="--k:3;--t:4deg"><button type="button">口コミへの返事</button></li>
+      <li style="--k:4;--t:-3deg"><button type="button">商品説明を書く</button></li>
+      <li style="--k:5;--t:2deg"><button type="button">何度も教える手順</button></li>
+    </ul>
   </div>
-  <img class="view" src="farm.jpg" alt="紀北町の山の上。海と町を見下ろす岩の上で、パソコンを開く氏原翔平" width="1024" height="576">
 </section>
 <section class="demo" aria-label="動く見本"><div class="in">
+  <h2 id="dt"></h2>
   <div class="tabs" role="group" aria-label="見本を選ぶ" id="tabs">
     <button type="button" aria-pressed="true">注文メモ</button>
     <button type="button" aria-pressed="false">お客さんの質問</button>
@@ -337,7 +432,7 @@ footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
   </div>
 </div></section>
 
-<section class="band" id="can"><div class="in how">
+<section class="band wave" id="can" style="background:#fff"><div class="in how">
   <div>
     <h2><span>AIの話から、</span><span>始めません。</span></h2>
     <p class="lead">最初に見せてもらうのは、いま使っている注文メモや在庫表、LINEの返信文。つまり、いまの仕事そのものです。</p>
@@ -345,19 +440,19 @@ footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
     <p class="lead">フォームや表計算で足りるなら、それで作ります。AIに任せるのは、下書きや整理といった「判断の手前」まで。決めるのは、いつも人です。</p>
   </div>
   <ul class="list">
-    <li><h3>毎回書く文章に、型をつくる</h3><p>よくある質問への返信、口コミへの返信、商品説明、SNSの投稿、宿泊前の案内など。</p></li>
-    <li><h3>書き写しと聞き直しを減らす</h3><p>注文や予約の受付フォーム、注文管理表、在庫表、発送リスト、アンケートの集計など。</p></li>
-    <li><h3>お客さんとのつながりを続ける</h3><p>LINEの配信、レシピのお便り、ギフトの案内、もう一度買ってもらう流れなど。</p></li>
-    <li><h3>道具をつくる前に、要るかを確かめる</h3><p>誰が使い、何を入れ、何が出れば助かるか。つくらずに済むなら、つくりません。</p></li>
+    <li style="--c:var(--sun)"><svg viewBox="0 0 74 74" aria-hidden="true"><path d="M10 14h46a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H32L18 66V54h-8a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#fff"/><path d="M14 28h38M14 40h24" stroke="#0F2F4F" stroke-width="5" stroke-linecap="round"/></svg><h3>毎回書く文章に、型をつくる</h3><p>よくある質問への返信、口コミへの返信、商品説明、SNSの投稿、宿泊前の案内など。</p></li>
+    <li style="--c:var(--coral)"><svg viewBox="0 0 74 74" aria-hidden="true"><rect x="6" y="6" width="42" height="52" rx="6" fill="#fff"/><rect x="24" y="18" width="44" height="52" rx="6" fill="#0F2F4F"/><path d="M34 36l8 8 16-16M34 56h24" stroke="#FFD93B" stroke-width="5" stroke-linecap="round" fill="none"/></svg><h3>書き写しと聞き直しを減らす</h3><p>注文や予約の受付フォーム、注文管理表、在庫表、発送リスト、アンケートの集計など。</p></li>
+    <li style="--c:var(--mint)"><svg viewBox="0 0 74 74" aria-hidden="true"><path d="M37 66C10 48 4 34 8 22c5-14 22-14 29 0 7-14 24-14 29 0 4 12-2 26-29 44z" fill="#FF7A6B"/><path d="M20 26c2-5 7-6 10-3" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg><h3>お客さんとのつながりを続ける</h3><p>LINEの配信、レシピのお便り、ギフトの案内、もう一度買ってもらう流れなど。</p></li>
+    <li style="--c:var(--sky)"><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#fff" stroke="#0F2F4F" stroke-width="6"/><path d="M50 50l18 18" stroke="#0F2F4F" stroke-width="9" stroke-linecap="round"/><path d="M22 32l7 7 13-14" stroke="#FF8B2E" stroke-width="6" stroke-linecap="round" fill="none"/></svg><h3>道具をつくる前に、要るかを確かめる</h3><p>誰が使い、何を入れ、何が出れば助かるか。つくらずに済むなら、つくりません。</p></li>
   </ul>
 </div></section>
 
-<section class="band foam" id="quiz" aria-label="30秒診断"><div class="in quiz">
-  <div class="q" id="q"></div>
+<section class="band sunny wave" id="quiz" aria-label="30秒診断"><div class="in quiz">
+  <div><div class="track" aria-hidden="true"><svg viewBox="0 0 460 440" id="swim"><use href="#manbo" transform="translate(460) scale(-1 1)"/></svg></div><div class="q" id="q"></div></div>
   <div class="slip"><b>相談メモ</b><ol id="slip"></ol><p class="small">答えを押すと、選び直せます。ここに書いたことは、どこにも送信されません。</p></div>
 </div></section>
 
-<section class="band" id="works"><div class="in">
+<section class="band wave" id="works" style="background:#fff"><div class="in">
   <h2><span>説明より、</span><span>触ってみてください。</span></h2>
   <p class="lead">自分の仕事や地域の活動で「あったら助かる」と思って作り、いま公開しているものです。</p>
   <div class="works">
@@ -369,8 +464,8 @@ footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
   </div>
 </div></section>
 
-<section class="band sea" id="me"><div class="in who">
-  <img src="profile.jpg" alt="氏原翔平" width="600" height="600" loading="lazy">
+<section class="band minty wave" id="me"><div class="in who">
+  <button type="button" class="face" id="face"><img src="profile.jpg" alt="氏原翔平" width="600" height="600"><span>押すと、もう1つの顔</span></button>
   <div>
     <h2><span>相談を受けるのは、</span><span>同じ地域の事業者です。</span></h2>
     <p><b>氏原翔平（うじはら しょうへい）</b><br><b>きほくコネクト 代表</b></p>
@@ -379,28 +474,28 @@ footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
     <a class="home js-home" href="https://kihoku-connect.github.io/">
       <img src="logo.png" alt="" width="600" height="511" loading="lazy">
       <span><b>きほくコネクトの総合ページへ</b>ページづくり、宿の販促、地域の場づくりなど、活動の全体を紹介しています。</span>
-      <svg class="go" viewBox="0 0 36 36" fill="none" stroke="#12313D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18h26M20 7l11 11-11 11"/></svg>
+      <svg class="go" viewBox="0 0 36 36" fill="none" stroke="#0F2F4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18h26M20 7l11 11-11 11"/></svg>
     </a>
     <div class="also"><a class="js-hotel" href="https://kihoku-connect.github.io/hotel-support/">宿泊施設の方はこちら</a><a class="js-lemon" href="https://iseji-lemon-farm.github.io/lp/" target="_blank" rel="noopener">伊勢路レモン農園</a></div>
   </div>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band wave" style="background:#fff"><div class="in">
   <h2><span>小さく試して、</span><span>使えたものだけ残す。</span></h2>
   <ol class="steps">
     <li>
-      <svg viewBox="0 0 300 120" fill="none" stroke="#12313D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24h120a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H84l-22 20V86H40a14 14 0 0 1-14-14V38a14 14 0 0 1 14-14z" fill="#BFDCD2"/><path d="M52 46h94M52 64h60"/><path d="M200 50h56a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-6v14l-16-14h-34a12 12 0 0 1-12-12V62a12 12 0 0 1 12-12z" fill="#fff"/></svg>
+      <svg viewBox="0 0 300 120" fill="none" stroke="#0F2F4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24h120a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H84l-22 20V86H40a14 14 0 0 1-14-14V38a14 14 0 0 1 14-14z" fill="#8EDBFF"/><path d="M52 46h94M52 64h60"/><path d="M200 50h56a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-6v14l-16-14h-34a12 12 0 0 1-12-12V62a12 12 0 0 1 12-12z" fill="#fff"/></svg>
       <h3>1時間、仕事の流れを聞く（無料）</h3><p>準備は要りません。普段どおり話してもらい、減らせそうな作業を3つ書き出します。</p></li>
     <li>
-      <svg viewBox="0 0 300 120" fill="none" stroke="#12313D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="16" width="150" height="92" rx="10" fill="#fff"/><path d="M30 42h150M80 42v66M130 42v66M30 75h150"/><rect x="82" y="44" width="46" height="29" fill="#BFDCD2" stroke="none"/><path d="M268 22l-64 62-10 26 26-10 62-64z" fill="#FF8B2E"/></svg>
+      <svg viewBox="0 0 300 120" fill="none" stroke="#0F2F4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="16" width="150" height="92" rx="10" fill="#fff"/><path d="M30 42h150M80 42v66M130 42v66M30 75h150"/><rect x="82" y="44" width="46" height="29" fill="#8EDBFF" stroke="none"/><path d="M268 22l-64 62-10 26 26-10 62-64z" fill="#FF8B2E"/></svg>
       <h3>1つだけ選んで、たたき台を作る</h3><p>いちばん効きそうで、いちばん小さいものから。返信文の型、管理表、フォームなどです。</p></li>
     <li>
-      <svg viewBox="0 0 300 120" fill="none" stroke="#12313D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 104V52l58-32 58 32v52z" fill="#fff"/><path d="M74 104V70h36v34" fill="#BFDCD2"/><path d="M18 104h264"/><circle cx="222" cy="58" r="36" fill="#BFDCD2"/><path d="M205 59l12 12 23-25"/></svg>
+      <svg viewBox="0 0 300 120" fill="none" stroke="#0F2F4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 104V52l58-32 58 32v52z" fill="#fff"/><path d="M74 104V70h36v34" fill="#8EDBFF"/><path d="M18 104h264"/><circle cx="222" cy="58" r="36" fill="#8EDBFF"/><path d="M205 59l12 12 23-25"/></svg>
       <h3>現場で使って、残すか決める</h3><p>実際の仕事で試し、合わなければ直します。使えなかったものは残しません。前後の変化も正直に記録します。</p></li>
   </ol>
 </div></section>
 
-<section class="band foam"><div class="in faq">
+<section class="band foam wave"><div class="in faq">
   <h2><span>よくある</span><span>質問</span></h2>
   <div>
     <details><summary>AIに詳しくなくても相談できますか？</summary><p>はい。AIの説明ではなく、いまの仕事の流れを聞くところから始めます。専門用語はできるだけ使わず、使うときは説明します。</p></details>
@@ -412,7 +507,7 @@ footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
   </div>
 </div></section>
 
-<section class="band sea" id="contact"><div class="in ask">
+<section class="band sea wave" id="contact"><div class="in ask">
   <div>
     <h2><span>「この作業、</span><span>面倒なんだよね」の</span><span>ひとことから。</span></h2>
     <p class="lead"><b>初回1時間の相談は無料です。</b>合わなければ、そこで終わりで構いません。</p>
@@ -424,6 +519,7 @@ footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
     <p>その先は、内容に合わせてお見積もりします。電話やオンラインなどの方法は、お返事でご相談します。</p>
     <p class="addr">直接メールを送る場合はこちら<br><a href="mailto:kihokuconnect@gmail.com">kihokuconnect@gmail.com</a></p>
     <a class="btn js-line" href="#" target="_blank" rel="noopener" style="margin-top:16px" hidden>LINEで相談する</a>
+    <svg class="guest" viewBox="0 0 460 440" aria-hidden="true"><use href="#manbo" transform="translate(460) scale(-1 1)"/></svg>
   </div>
   <form class="card" id="form" action="https://docs.google.com/forms/d/e/1FAIpQLSf6g-fRZVZEz1fTmWGcZk_2NzE8izcE3EEYGFfjObNLCslTWg/formResponse" method="post" target="_blank" rel="noopener" accept-charset="UTF-8">
     <label for="need">面倒な作業を、ひとことで</label>
@@ -500,9 +596,91 @@ const watch = new IntersectionObserver(es => {
   es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
   bar.classList.toggle("on", !seen.size);
 });
-[$(".say"), $("#quiz"), $("#contact")].forEach(e => watch.observe(e));
+[$("#hero"), $("#quiz"), $("#contact")].forEach(e => watch.observe(e));
 
-/* ---------- 最初の画面：メモ → 表（見本・架空） ----------
+/* ---------- 泡 ---------- */
+const POP = ["#fff", "#FFD93B", "#FF9E8C", "#93E6C3", "#E3F6FF"];
+function bubbles(x, y, n, far) {
+  if (calm) return;
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement("span"), d = 8 + Math.random() * 18, a = Math.random() * Math.PI * 2, f = far * (.4 + Math.random() * .6);
+    b.className = "bub"; b.setAttribute("aria-hidden", "true");
+    b.style.cssText = `position:fixed;left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px;background:${POP[i % 5]}`;
+    document.body.append(b);
+    b.animate([{ transform: "scale(.2)" }, { transform: `translate(${Math.cos(a) * f}px,${Math.sin(a) * f * .7 - far * .35}px) scale(1)`, opacity: 1, offset: .6 }, { transform: `translate(${Math.cos(a) * f * 1.1}px,${Math.sin(a) * f * .7 - far * .8}px) scale(.6)`, opacity: 0 }],
+      { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.4,1)" }).finished.finally(() => b.remove());
+  }
+}
+/* ---------- マンボウ：メモを食べて、整えて返す ---------- */
+const MEAL = [
+  ["注文の表", "書き写しが、1枚の表になります。"],
+  ["返信の下書き", "型ができれば、ゼロから書かずに済みます。"],
+  ["在庫表", "残りの数は、表が計算します。"],
+  ["返事の下書き", "最後は、人が読んで送ります。"],
+  ["説明文のたたき台", "商品のことを埋めると、下書きが出ます。"],
+  ["手順書", "一度書けば、次から任せやすくなります。"]
+];
+const fish = $("#fish"), speech = $("#speech"), bits = $$("#bits button"), eye = fish.querySelector(".eye"), mouth = fish.querySelector(".mouth");
+let ate = 0, busy = false, touched = false, line = [], eating = null;
+const tell = html => { speech.innerHTML = html; speech.classList.remove("new"); void speech.offsetWidth; speech.classList.add("new"); };
+async function eat(b, i) {
+  if (b.classList.contains("ate")) return;
+  if (busy) { if (b !== eating && !line.some(x => x[0] === b)) line.push([b, i]); return; }
+  busy = true; eating = b;
+  if (!calm) {
+    fish.classList.add("aan"); $("#bits").classList.add("up");
+    const from = b.getBoundingClientRect(), m = mouth.getBoundingClientRect(), dx = m.left + m.width / 2 - from.left - from.width / 2, dy = m.top + m.height / 2 - from.top - from.height / 2;
+    b.style.zIndex = 5; b.style.position = "relative";
+    await b.animate([{ transform: "none" }, { transform: `translate(${dx * .45}px,${dy * .5 - 70}px) rotate(-14deg) scale(.95)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(20deg) scale(.12)` }], { duration: 620, easing: "cubic-bezier(.4,.1,.6,1)" }).finished.catch(() => {});
+    b.style.zIndex = b.style.position = ""; $("#bits").classList.remove("up");
+    fish.classList.remove("aan");
+    fish.firstElementChild.animate([{ transform: "none" }, { transform: "scale(1.1,.9)" }, { transform: "scale(.94,1.07)" }, { transform: "scale(1.05,.96)" }, { transform: "none" }], { duration: 620 });
+    bubbles(m.left + m.width / 2, m.top, 12, 110);
+  }
+  b.classList.add("ate"); ate++;
+  tell('<b class="think">AIが整理中<i>・</i><i>・</i><i>・</i></b>');
+  await new Promise(ok => setTimeout(ok, calm ? 200 : 750));
+  tell(`<b>はい、${MEAL[i][0]}。</b><span class="small">${MEAL[i][1]}</span>`);
+  busy = false;
+  if (line.length) setTimeout(() => { if (!busy && line.length) eat(...line.shift()); }, calm ? 0 : 500);
+  if (ate === bits.length) setTimeout(() => {
+    tell('<b>ごちそうさまでした。</b><span class="small">あなたのめんどうも、聞かせてください。</span><button type="button" class="link" id="more">もう一度食べさせる</button>');
+    if (!calm) { const f = fish.getBoundingClientRect(); bubbles(f.left + f.width / 2, f.top + f.height / 2, 34, 260); }
+    $("#more").onclick = () => { ate = 0; bits.forEach(x => x.classList.remove("ate")); tell('<b>おかわり、ください。</b><span class="small">めんどうなメモを押してください。</span>'); };
+  }, 1900);
+}
+bits.forEach((b, i) => {
+  b.onclick = () => { touched = true; eat(b, i); };
+  b.onpointerenter = () => { if (!calm && !busy) fish.classList.add("aan"); };
+  b.onpointerleave = () => { if (!busy) fish.classList.remove("aan"); };
+});
+if (!calm) {
+  /* 目が指やマウスを追いかける */
+  addEventListener("pointermove", e => {
+    const f = fish.getBoundingClientRect();
+    if (f.bottom < 0) return;
+    const a = Math.atan2(e.clientY - f.top - f.height * .42, e.clientX - f.left - f.width * .3);
+    eye.setAttribute("transform", `translate(${Math.cos(a) * 7} ${Math.sin(a) * 6})`);
+  }, { passive: true });
+  /* 触られなければ、1枚だけ自分で食べて見せる */
+  const show1 = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    show1.disconnect();
+    setTimeout(() => { if (!touched) eat(bits[0], 0); }, 2600);
+  }, { threshold: .6 });
+  show1.observe($("#bits"));
+}
+/* 写真：押すと、もう1つの顔 */
+$("#face").onclick = () => {
+  const f = $("#face"), img = f.querySelector("img"), lemon = img.src.includes("lemon");
+  img.src = lemon ? "profile.jpg" : "lemon.jpg";
+  img.alt = lemon ? "氏原翔平" : "レモンのかぶりものをした氏原翔平";
+  f.querySelector("span").textContent = lemon ? "押すと、もう1つの顔" : "レモン農家でもあります";
+  f.classList.remove("turn"); void f.offsetWidth; f.classList.add("turn");
+  const b = f.getBoundingClientRect(); bubbles(b.left + b.width / 2, b.top + b.height / 2, 18, 230);
+};
+
+/* ---------- 見本：メモ → 表（架空） ----------
    memo の [文字|行,列] が、表のその場所へ飛んでいきます */
 const DEMOS = [
   { h: ["その注文メモ、", "表になります。"], cap: "今週の注文", head: ["お名前", "品", "数", "渡し方"],
@@ -524,9 +702,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* 見出し：手書きの文字が、そろった文字になる */
 function title(lines) {
-  const h = $("#h1");
-  h.setAttribute("aria-label", lines.join(""));
-  h.innerHTML = lines.map(t => `<span aria-hidden="true">${[...t].map((c, k) => `<i${calm ? "" : ` class="hw" style="--n:${[-1, .7, -.4, 1, -.8, .5][k % 6]}"`}>${c}</i>`).join("")}</span>`).join("");
+  const h = $("#dt");
+  h.innerHTML = `<span class="vh">${lines.join("")}</span>` + lines.map(t => `<span aria-hidden="true">${[...t].map((c, k) => `<i${calm ? "" : ` class="hw" style="--n:${[-1, .7, -.4, 1, -.8, .5][k % 6]}"`}>${c}</i>`).join("")}</span>`).join("");
   h.querySelectorAll(".hw").forEach((c, k) => setTimeout(() => c.classList.remove("hw"), 650 + k * 55));
 }
 /* 読む → 分ける → 並べる：いま何をしているかを見せる */
@@ -708,11 +885,12 @@ function decide({ work, pain, tool }) {
 const LABEL = { goal: "時間が空いたら", work: "面倒な作業", pain: "困っていること", tool: "使っている道具" };
 const box = $("#q"), slip = $("#slip");
 const MINS = [10, 20, 30, 60, 120];
+const swim = () => { $("#swim").style.left = `calc((100% - 58px) * ${QS.filter(x => ans[x.k]).length / QS.length})`; };
 let step = 0, ans = {}, mins = 0, wrote = "";
 const go = n => { step = n; show(true); };
 function show(focus) {
   slip.innerHTML = QS.map(({ k }) => `<li><button type="button" ${ans[k] ? "" : "disabled"}><small>${LABEL[k]}</small><span${wrote === k ? ' class="new"' : ""}>${ans[k] || ""}</span></button></li>`).join("");
-  wrote = "";
+  wrote = ""; swim();
   slip.querySelectorAll("button").forEach((b, i) => b.onclick = () => go(i));
   if (step < QS.length) {
     const { k, q, a } = QS[step];
@@ -723,6 +901,7 @@ function show(focus) {
       ans[k] = b.textContent; wrote = k;
       const next = QS.findIndex(x => !ans[x.k]);
       go(next < 0 ? QS.length : next);
+      if (next < 0) { const b = $("#swim").getBoundingClientRect(); bubbles(b.left + 20, b.top + 30, 22, 170); }
     });
     if (step) box.querySelector(".back").onclick = () => go(step - 1);
   } else {
